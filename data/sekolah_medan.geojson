@@ -1,0 +1,2539 @@
+{
+  "type": "FeatureCollection",
+  "name": "sekolah_medan",
+  "crs": {
+    "type": "name",
+    "properties": {
+      "name": "urn:ogc:def:crs:OGC:1.3:CRS84"
+    }
+  },
+  "metadata": {
+    "judul": "Sebaran Fasilitas Pendidikan Kota Medan",
+    "total_fitur": 120,
+    "metode_akuisisi": "OpenStreetMap (Dataset Terkurasi Koordinat Nyata Kota Medan - Fallback Aktif)",
+    "sumber": "OpenStreetMap",
+    "tanggal_bangun": "2026-12-02T09:57:38Z"
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.689215,
+          3.578412
+        ]
+      },
+      "properties": {
+        "id": "EDU-MDN-001",
+        "nama_sekolah": "SD Negeri 060800 Medan Kota",
+        "jenjang": "SD",
+        "status": "Negeri",
+        "kecamatan": "Medan Kota",
+        "alamat": "Jl. Mahkamah No. 28, Medan Kota",
+        "lat": 3.578412,
+        "lng": 98.689215,
+        "sumber": "OpenStreetMap"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.69512,
+          3.572145
+        ]
+      },
+      "properties": {
+        "id": "EDU-MDN-002",
+        "nama_sekolah": "SD Negeri 060805 Medan Kota",
+        "jenjang": "SD",
+        "status": "Negeri",
+        "kecamatan": "Medan Kota",
+        "alamat": "Jl. Halat No. 41, Medan Kota",
+        "lat": 3.572145,
+        "lng": 98.69512,
+        "sumber": "OpenStreetMap"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.703418,
+          3.57632
+        ]
+      },
+      "properties": {
+        "id": "EDU-MDN-003",
+        "nama_sekolah": "SD Negeri 060812 Medan Area",
+        "jenjang": "SD",
+        "status": "Negeri",
+        "kecamatan": "Medan Area",
+        "alamat": "Jl. Sutrisno No. 64, Medan Area",
+        "lat": 3.57632,
+        "lng": 98.703418,
+        "sumber": "OpenStreetMap"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.708915,
+          3.56984
+        ]
+      },
+      "properties": {
+        "id": "EDU-MDN-004",
+        "nama_sekolah": "SD Negeri 060819 Medan Area",
+        "jenjang": "SD",
+        "status": "Negeri",
+        "kecamatan": "Medan Area",
+        "alamat": "Jl. Bromo No. 112, Medan Area",
+        "lat": 3.56984,
+        "lng": 98.708915,
+        "sumber": "OpenStreetMap"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.65934,
+          3.580915
+        ]
+      },
+      "properties": {
+        "id": "EDU-MDN-005",
+        "nama_sekolah": "SD Negeri 060827 Medan Baru",
+        "jenjang": "SD",
+        "status": "Negeri",
+        "kecamatan": "Medan Baru",
+        "alamat": "Jl. Iskandar Muda No. 55, Medan Baru",
+        "lat": 3.580915,
+        "lng": 98.65934,
+        "sumber": "OpenStreetMap"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.65381,
+          3.568125
+        ]
+      },
+      "properties": {
+        "id": "EDU-MDN-006",
+        "nama_sekolah": "SD Negeri 060834 Medan Baru",
+        "jenjang": "SD",
+        "status": "Negeri",
+        "kecamatan": "Medan Baru",
+        "alamat": "Jl. Dr. Mansyur No. 18, Medan Baru",
+        "lat": 3.568125,
+        "lng": 98.65381,
+        "sumber": "OpenStreetMap"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.65842,
+          3.59241
+        ]
+      },
+      "properties": {
+        "id": "EDU-MDN-007",
+        "nama_sekolah": "SD Negeri 060841 Medan Petisah",
+        "jenjang": "SD",
+        "status": "Negeri",
+        "kecamatan": "Medan Petisah",
+        "alamat": "Jl. Gatot Subroto No. 92, Medan Petisah",
+        "lat": 3.59241,
+        "lng": 98.65842,
+        "sumber": "OpenStreetMap"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.66428,
+          3.608715
+        ]
+      },
+      "properties": {
+        "id": "EDU-MDN-008",
+        "nama_sekolah": "SD Negeri 060848 Medan Barat",
+        "jenjang": "SD",
+        "status": "Negeri",
+        "kecamatan": "Medan Barat",
+        "alamat": "Jl. Karya No. 104, Medan Barat",
+        "lat": 3.608715,
+        "lng": 98.66428,
+        "sumber": "OpenStreetMap"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.68691,
+          3.61742
+        ]
+      },
+      "properties": {
+        "id": "EDU-MDN-009",
+        "nama_sekolah": "SD Negeri 060855 Medan Timur",
+        "jenjang": "SD",
+        "status": "Negeri",
+        "kecamatan": "Medan Timur",
+        "alamat": "Jl. Gunung Krakatau No. 73, Medan Timur",
+        "lat": 3.61742,
+        "lng": 98.68691,
+        "sumber": "OpenStreetMap"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.69745,
+          3.60618
+        ]
+      },
+      "properties": {
+        "id": "EDU-MDN-010",
+        "nama_sekolah": "SD Negeri 060862 Medan Perjuangan",
+        "jenjang": "SD",
+        "status": "Negeri",
+        "kecamatan": "Medan Perjuangan",
+        "alamat": "Jl. Pelita IV No. 22, Medan Perjuangan",
+        "lat": 3.60618,
+        "lng": 98.69745,
+        "sumber": "OpenStreetMap"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.71682,
+          3.60291
+        ]
+      },
+      "properties": {
+        "id": "EDU-MDN-011",
+        "nama_sekolah": "SD Negeri 060870 Medan Tembung",
+        "jenjang": "SD",
+        "status": "Negeri",
+        "kecamatan": "Medan Tembung",
+        "alamat": "Jl. Letda Sujono No. 145, Medan Tembung",
+        "lat": 3.60291,
+        "lng": 98.71682,
+        "sumber": "OpenStreetMap"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.72419,
+          3.56845
+        ]
+      },
+      "properties": {
+        "id": "EDU-MDN-012",
+        "nama_sekolah": "SD Negeri 060877 Medan Denai",
+        "jenjang": "SD",
+        "status": "Negeri",
+        "kecamatan": "Medan Denai",
+        "alamat": "Jl. Panglima Denai No. 80, Medan Denai",
+        "lat": 3.56845,
+        "lng": 98.72419,
+        "sumber": "OpenStreetMap"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.71764,
+          3.53982
+        ]
+      },
+      "properties": {
+        "id": "EDU-MDN-013",
+        "nama_sekolah": "SD Negeri 060884 Medan Amplas",
+        "jenjang": "SD",
+        "status": "Negeri",
+        "kecamatan": "Medan Amplas",
+        "alamat": "Jl. Sisingamangaraja KM 7,5, Medan Amplas",
+        "lat": 3.53982,
+        "lng": 98.71764,
+        "sumber": "OpenStreetMap"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.67189,
+          3.52641
+        ]
+      },
+      "properties": {
+        "id": "EDU-MDN-014",
+        "nama_sekolah": "SD Negeri 060891 Medan Johor",
+        "jenjang": "SD",
+        "status": "Negeri",
+        "kecamatan": "Medan Johor",
+        "alamat": "Jl. Karya Wisata No. 34, Medan Johor",
+        "lat": 3.52641,
+        "lng": 98.67189,
+        "sumber": "OpenStreetMap"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.68415,
+          3.56692
+        ]
+      },
+      "properties": {
+        "id": "EDU-MDN-015",
+        "nama_sekolah": "SD Negeri 060898 Medan Maimun",
+        "jenjang": "SD",
+        "status": "Negeri",
+        "kecamatan": "Medan Maimun",
+        "alamat": "Jl. Brigjen Katamso No. 136, Medan Maimun",
+        "lat": 3.56692,
+        "lng": 98.68415,
+        "sumber": "OpenStreetMap"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.67624,
+          3.55941
+        ]
+      },
+      "properties": {
+        "id": "EDU-MDN-016",
+        "nama_sekolah": "SD Negeri 060905 Medan Polonia",
+        "jenjang": "SD",
+        "status": "Negeri",
+        "kecamatan": "Medan Polonia",
+        "alamat": "Jl. Starban No. 19, Medan Polonia",
+        "lat": 3.55941,
+        "lng": 98.67624,
+        "sumber": "OpenStreetMap"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.63491,
+          3.55518
+        ]
+      },
+      "properties": {
+        "id": "EDU-MDN-017",
+        "nama_sekolah": "SD Negeri 060912 Medan Selayang",
+        "jenjang": "SD",
+        "status": "Negeri",
+        "kecamatan": "Medan Selayang",
+        "alamat": "Jl. Setia Budi No. 210, Medan Selayang",
+        "lat": 3.55518,
+        "lng": 98.63491,
+        "sumber": "OpenStreetMap"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.62148,
+          3.58214
+        ]
+      },
+      "properties": {
+        "id": "EDU-MDN-018",
+        "nama_sekolah": "SD Negeri 060919 Medan Sunggal",
+        "jenjang": "SD",
+        "status": "Negeri",
+        "kecamatan": "Medan Sunggal",
+        "alamat": "Jl. Sunggal No. 88, Medan Sunggal",
+        "lat": 3.58214,
+        "lng": 98.62148,
+        "sumber": "OpenStreetMap"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.63581,
+          3.61092
+        ]
+      },
+      "properties": {
+        "id": "EDU-MDN-019",
+        "nama_sekolah": "SD Negeri 060926 Medan Helvetia",
+        "jenjang": "SD",
+        "status": "Negeri",
+        "kecamatan": "Medan Helvetia",
+        "alamat": "Jl. Kapten Sumarsono No. 47, Medan Helvetia",
+        "lat": 3.61092,
+        "lng": 98.63581,
+        "sumber": "OpenStreetMap"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.61945,
+          3.51482
+        ]
+      },
+      "properties": {
+        "id": "EDU-MDN-020",
+        "nama_sekolah": "SD Negeri 060933 Medan Tuntungan",
+        "jenjang": "SD",
+        "status": "Negeri",
+        "kecamatan": "Medan Tuntungan",
+        "alamat": "Jl. Jamin Ginting KM 11, Medan Tuntungan",
+        "lat": 3.51482,
+        "lng": 98.61945,
+        "sumber": "OpenStreetMap"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.66912,
+          3.66894
+        ]
+      },
+      "properties": {
+        "id": "EDU-MDN-021",
+        "nama_sekolah": "SD Negeri 060940 Medan Deli",
+        "jenjang": "SD",
+        "status": "Negeri",
+        "kecamatan": "Medan Deli",
+        "alamat": "Jl. Kol. Yos Sudarso KM 9,5, Medan Deli",
+        "lat": 3.66894,
+        "lng": 98.66912,
+        "sumber": "OpenStreetMap"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.64872,
+          3.69381
+        ]
+      },
+      "properties": {
+        "id": "EDU-MDN-022",
+        "nama_sekolah": "SD Negeri 060947 Medan Marelan",
+        "jenjang": "SD",
+        "status": "Negeri",
+        "kecamatan": "Medan Marelan",
+        "alamat": "Jl. Marelan Raya Pasar II, Medan Marelan",
+        "lat": 3.69381,
+        "lng": 98.64872,
+        "sumber": "OpenStreetMap"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.68291,
+          3.71842
+        ]
+      },
+      "properties": {
+        "id": "EDU-MDN-023",
+        "nama_sekolah": "SD Negeri 060954 Medan Labuhan",
+        "jenjang": "SD",
+        "status": "Negeri",
+        "kecamatan": "Medan Labuhan",
+        "alamat": "Jl. Pancing I Martubung, Medan Labuhan",
+        "lat": 3.71842,
+        "lng": 98.68291,
+        "sumber": "OpenStreetMap"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.68714,
+          3.77092
+        ]
+      },
+      "properties": {
+        "id": "EDU-MDN-024",
+        "nama_sekolah": "SD Negeri 060961 Medan Belawan",
+        "jenjang": "SD",
+        "status": "Negeri",
+        "kecamatan": "Medan Belawan",
+        "alamat": "Jl. Stasiun Belawan No. 12, Medan Belawan",
+        "lat": 3.77092,
+        "lng": 98.68714,
+        "sumber": "OpenStreetMap"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.61392,
+          3.52418
+        ]
+      },
+      "properties": {
+        "id": "EDU-MDN-025",
+        "nama_sekolah": "SD Negeri 064023 Medan Tuntungan",
+        "jenjang": "SD",
+        "status": "Negeri",
+        "kecamatan": "Medan Tuntungan",
+        "alamat": "Jl. Flamboyan Raya No. 66, Medan Tuntungan",
+        "lat": 3.52418,
+        "lng": 98.61392,
+        "sumber": "OpenStreetMap"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.66742,
+          3.53392
+        ]
+      },
+      "properties": {
+        "id": "EDU-MDN-026",
+        "nama_sekolah": "SD Negeri 064979 Medan Johor",
+        "jenjang": "SD",
+        "status": "Negeri",
+        "kecamatan": "Medan Johor",
+        "alamat": "Jl. Eka Rasmi No. 29, Medan Johor",
+        "lat": 3.53392,
+        "lng": 98.66742,
+        "sumber": "OpenStreetMap"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.72945,
+          3.56241
+        ]
+      },
+      "properties": {
+        "id": "EDU-MDN-027",
+        "nama_sekolah": "SD Negeri 064988 Medan Denai",
+        "jenjang": "SD",
+        "status": "Negeri",
+        "kecamatan": "Medan Denai",
+        "alamat": "Jl. Menteng VII No. 54, Medan Denai",
+        "lat": 3.56241,
+        "lng": 98.72945,
+        "sumber": "OpenStreetMap"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.70912,
+          3.61284
+        ]
+      },
+      "properties": {
+        "id": "EDU-MDN-028",
+        "nama_sekolah": "SD Negeri 066656 Medan Tembung",
+        "jenjang": "SD",
+        "status": "Negeri",
+        "kecamatan": "Medan Tembung",
+        "alamat": "Jl. Bhayangkara No. 120, Medan Tembung",
+        "lat": 3.61284,
+        "lng": 98.70912,
+        "sumber": "OpenStreetMap"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.67681,
+          3.57982
+        ]
+      },
+      "properties": {
+        "id": "EDU-MDN-029",
+        "nama_sekolah": "SD Swasta Harapan 1 Medan",
+        "jenjang": "SD",
+        "status": "Swasta",
+        "kecamatan": "Medan Maimun",
+        "alamat": "Jl. Imam Bonjol No. 35, Medan Maimun",
+        "lat": 3.57982,
+        "lng": 98.67681,
+        "sumber": "OpenStreetMap"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.69342,
+          3.58419
+        ]
+      },
+      "properties": {
+        "id": "EDU-MDN-030",
+        "nama_sekolah": "SD Swasta Sutomo 1 Medan",
+        "jenjang": "SD",
+        "status": "Swasta",
+        "kecamatan": "Medan Kota",
+        "alamat": "Jl. Thamrin No. 55, Medan Kota",
+        "lat": 3.58419,
+        "lng": 98.69342,
+        "sumber": "OpenStreetMap"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.67892,
+          3.62184
+        ]
+      },
+      "properties": {
+        "id": "EDU-MDN-031",
+        "nama_sekolah": "SD Swasta Sutomo 2 Medan",
+        "jenjang": "SD",
+        "status": "Swasta",
+        "kecamatan": "Medan Timur",
+        "alamat": "Jl. Pulo Brayan Darat No. 1, Medan Timur",
+        "lat": 3.62184,
+        "lng": 98.67892,
+        "sumber": "OpenStreetMap"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.66841,
+          3.58672
+        ]
+      },
+      "properties": {
+        "id": "EDU-MDN-032",
+        "nama_sekolah": "SD Swasta Santo Thomas 1 Medan",
+        "jenjang": "SD",
+        "status": "Swasta",
+        "kecamatan": "Medan Petisah",
+        "alamat": "Jl. S. Parman No. 109, Medan Petisah",
+        "lat": 3.58672,
+        "lng": 98.66841,
+        "sumber": "OpenStreetMap"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.69118,
+          3.58594
+        ]
+      },
+      "properties": {
+        "id": "EDU-MDN-033",
+        "nama_sekolah": "SD Swasta Methodist 2 Medan",
+        "jenjang": "SD",
+        "status": "Swasta",
+        "kecamatan": "Medan Kota",
+        "alamat": "Jl. M.H. Thamrin No. 96, Medan Kota",
+        "lat": 3.58594,
+        "lng": 98.69118,
+        "sumber": "OpenStreetMap"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.66192,
+          3.52145
+        ]
+      },
+      "properties": {
+        "id": "EDU-MDN-034",
+        "nama_sekolah": "SD Swasta Al-Azhar Medan",
+        "jenjang": "SD",
+        "status": "Swasta",
+        "kecamatan": "Medan Johor",
+        "alamat": "Jl. Pintu Air IV No. 214, Medan Johor",
+        "lat": 3.52145,
+        "lng": 98.66192,
+        "sumber": "OpenStreetMap"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.63684,
+          3.57189
+        ]
+      },
+      "properties": {
+        "id": "EDU-MDN-035",
+        "nama_sekolah": "SD Swasta Shafiyyatul Amaliyyah",
+        "jenjang": "SD",
+        "status": "Swasta",
+        "kecamatan": "Medan Sunggal",
+        "alamat": "Jl. Setia Budi No. 191, Medan Sunggal",
+        "lat": 3.57189,
+        "lng": 98.63684,
+        "sumber": "OpenStreetMap"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.69981,
+          3.57342
+        ]
+      },
+      "properties": {
+        "id": "EDU-MDN-036",
+        "nama_sekolah": "SD Swasta Muhammadiyah 02 Medan",
+        "jenjang": "SD",
+        "status": "Swasta",
+        "kecamatan": "Medan Area",
+        "alamat": "Jl. Utama No. 170, Medan Area",
+        "lat": 3.57342,
+        "lng": 98.69981,
+        "sumber": "OpenStreetMap"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.63119,
+          3.60342
+        ]
+      },
+      "properties": {
+        "id": "EDU-MDN-037",
+        "nama_sekolah": "SD Swasta Kartika I-2 Medan",
+        "jenjang": "SD",
+        "status": "Swasta",
+        "kecamatan": "Medan Helvetia",
+        "alamat": "Jl. Gaperta No. 14, Medan Helvetia",
+        "lat": 3.60342,
+        "lng": 98.63119,
+        "sumber": "OpenStreetMap"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.68124,
+          3.59781
+        ]
+      },
+      "properties": {
+        "id": "EDU-MDN-038",
+        "nama_sekolah": "SD Swasta Budi Murni 1 Medan",
+        "jenjang": "SD",
+        "status": "Swasta",
+        "kecamatan": "Medan Barat",
+        "alamat": "Jl. Timor No. 34, Medan Barat",
+        "lat": 3.59781,
+        "lng": 98.68124,
+        "sumber": "OpenStreetMap"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.69648,
+          3.57012
+        ]
+      },
+      "properties": {
+        "id": "EDU-MDN-039",
+        "nama_sekolah": "SD Swasta Al-Ulum Medan",
+        "jenjang": "SD",
+        "status": "Swasta",
+        "kecamatan": "Medan Area",
+        "alamat": "Jl. Puri No. 154, Medan Area",
+        "lat": 3.57012,
+        "lng": 98.69648,
+        "sumber": "OpenStreetMap"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.69482,
+          3.54291
+        ]
+      },
+      "properties": {
+        "id": "EDU-MDN-040",
+        "nama_sekolah": "SD Swasta PrimeOne School Medan",
+        "jenjang": "SD",
+        "status": "Swasta",
+        "kecamatan": "Medan Amplas",
+        "alamat": "Jl. Jenderal Besar A.H. Nasution No. 88, Medan Amplas",
+        "lat": 3.54291,
+        "lng": 98.69482,
+        "sumber": "OpenStreetMap"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.70418,
+          3.62745
+        ]
+      },
+      "properties": {
+        "id": "EDU-MDN-041",
+        "nama_sekolah": "SD Swasta Chandra Kumala",
+        "jenjang": "SD",
+        "status": "Swasta",
+        "kecamatan": "Medan Perjuangan",
+        "alamat": "Jl. Cemara Boulevard Utara, Medan Perjuangan",
+        "lat": 3.62745,
+        "lng": 98.70418,
+        "sumber": "OpenStreetMap"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.71692,
+          3.57581
+        ]
+      },
+      "properties": {
+        "id": "EDU-MDN-042",
+        "nama_sekolah": "SD Swasta An-Nizam Medan",
+        "jenjang": "SD",
+        "status": "Swasta",
+        "kecamatan": "Medan Denai",
+        "alamat": "Jl. Tuba II No. 62, Medan Denai",
+        "lat": 3.57581,
+        "lng": 98.71692,
+        "sumber": "OpenStreetMap"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.67891,
+          3.53784
+        ]
+      },
+      "properties": {
+        "id": "EDU-MDN-043",
+        "nama_sekolah": "SD Swasta Islam Terpadu Khairul Imam",
+        "jenjang": "SD",
+        "status": "Swasta",
+        "kecamatan": "Medan Johor",
+        "alamat": "Jl. Suka Teguh No. 1, Medan Johor",
+        "lat": 3.53784,
+        "lng": 98.67891,
+        "sumber": "OpenStreetMap"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.68421,
+          3.76642
+        ]
+      },
+      "properties": {
+        "id": "EDU-MDN-044",
+        "nama_sekolah": "SD Swasta Hang Tuah Belawan",
+        "jenjang": "SD",
+        "status": "Swasta",
+        "kecamatan": "Medan Belawan",
+        "alamat": "Jl. Bengkalis No. 5, Medan Belawan",
+        "lat": 3.76642,
+        "lng": 98.68421,
+        "sumber": "OpenStreetMap"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.66591,
+          3.58812
+        ]
+      },
+      "properties": {
+        "id": "EDU-MDN-045",
+        "nama_sekolah": "SMP Negeri 1 Medan",
+        "jenjang": "SMP",
+        "status": "Negeri",
+        "kecamatan": "Medan Petisah",
+        "alamat": "Jl. Bunga Asoka No. 6, Medan Petisah",
+        "lat": 3.58812,
+        "lng": 98.66591,
+        "sumber": "OpenStreetMap"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.68394,
+          3.57421
+        ]
+      },
+      "properties": {
+        "id": "EDU-MDN-046",
+        "nama_sekolah": "SMP Negeri 2 Medan",
+        "jenjang": "SMP",
+        "status": "Negeri",
+        "kecamatan": "Medan Maimun",
+        "alamat": "Jl. Brigjen Katamso No. 25, Medan Maimun",
+        "lat": 3.57421,
+        "lng": 98.68394,
+        "sumber": "OpenStreetMap"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.70124,
+          3.56812
+        ]
+      },
+      "properties": {
+        "id": "EDU-MDN-047",
+        "nama_sekolah": "SMP Negeri 3 Medan",
+        "jenjang": "SMP",
+        "status": "Negeri",
+        "kecamatan": "Medan Area",
+        "alamat": "Jl. Pelajar No. 69, Medan Area",
+        "lat": 3.56812,
+        "lng": 98.70124,
+        "sumber": "OpenStreetMap"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.66812,
+          3.60642
+        ]
+      },
+      "properties": {
+        "id": "EDU-MDN-048",
+        "nama_sekolah": "SMP Negeri 4 Medan",
+        "jenjang": "SMP",
+        "status": "Negeri",
+        "kecamatan": "Medan Barat",
+        "alamat": "Jl. Karya Wisata No. 11, Medan Barat",
+        "lat": 3.60642,
+        "lng": 98.66812,
+        "sumber": "OpenStreetMap"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.68942,
+          3.77341
+        ]
+      },
+      "properties": {
+        "id": "EDU-MDN-049",
+        "nama_sekolah": "SMP Negeri 5 Medan",
+        "jenjang": "SMP",
+        "status": "Negeri",
+        "kecamatan": "Medan Belawan",
+        "alamat": "Jl. Selebes No. 14, Medan Belawan",
+        "lat": 3.77341,
+        "lng": 98.68942,
+        "sumber": "OpenStreetMap"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.69481,
+          3.56784
+        ]
+      },
+      "properties": {
+        "id": "EDU-MDN-050",
+        "nama_sekolah": "SMP Negeri 6 Medan",
+        "jenjang": "SMP",
+        "status": "Negeri",
+        "kecamatan": "Medan Kota",
+        "alamat": "Jl. Bahagia No. 42, Medan Kota",
+        "lat": 3.56784,
+        "lng": 98.69481,
+        "sumber": "OpenStreetMap"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.67189,
+          3.59642
+        ]
+      },
+      "properties": {
+        "id": "EDU-MDN-051",
+        "nama_sekolah": "SMP Negeri 7 Medan",
+        "jenjang": "SMP",
+        "status": "Negeri",
+        "kecamatan": "Medan Petisah",
+        "alamat": "Jl. H. Adam Malik No. 12, Medan Petisah",
+        "lat": 3.59642,
+        "lng": 98.67189,
+        "sumber": "OpenStreetMap"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.71242,
+          3.54418
+        ]
+      },
+      "properties": {
+        "id": "EDU-MDN-052",
+        "nama_sekolah": "SMP Negeri 8 Medan",
+        "jenjang": "SMP",
+        "status": "Negeri",
+        "kecamatan": "Medan Amplas",
+        "alamat": "Jl. Sisingamangaraja KM 6,5, Medan Amplas",
+        "lat": 3.54418,
+        "lng": 98.71242,
+        "sumber": "OpenStreetMap"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.69041,
+          3.58192
+        ]
+      },
+      "properties": {
+        "id": "EDU-MDN-053",
+        "nama_sekolah": "SMP Negeri 9 Medan",
+        "jenjang": "SMP",
+        "status": "Negeri",
+        "kecamatan": "Medan Kota",
+        "alamat": "Jl. Bintang No. 32, Medan Kota",
+        "lat": 3.58192,
+        "lng": 98.69041,
+        "sumber": "OpenStreetMap"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.65912,
+          3.56642
+        ]
+      },
+      "properties": {
+        "id": "EDU-MDN-054",
+        "nama_sekolah": "SMP Negeri 10 Medan",
+        "jenjang": "SMP",
+        "status": "Negeri",
+        "kecamatan": "Medan Baru",
+        "alamat": "Jl. Jamin Ginting No. 102, Medan Baru",
+        "lat": 3.56642,
+        "lng": 98.65912,
+        "sumber": "OpenStreetMap"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.68192,
+          3.62418
+        ]
+      },
+      "properties": {
+        "id": "EDU-MDN-055",
+        "nama_sekolah": "SMP Negeri 11 Medan",
+        "jenjang": "SMP",
+        "status": "Negeri",
+        "kecamatan": "Medan Timur",
+        "alamat": "Jl. Budi Pembangunan No. 18, Medan Timur",
+        "lat": 3.62418,
+        "lng": 98.68192,
+        "sumber": "OpenStreetMap"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.67142,
+          3.56412
+        ]
+      },
+      "properties": {
+        "id": "EDU-MDN-056",
+        "nama_sekolah": "SMP Negeri 12 Medan",
+        "jenjang": "SMP",
+        "status": "Negeri",
+        "kecamatan": "Medan Polonia",
+        "alamat": "Jl. Polonia No. 115, Medan Polonia",
+        "lat": 3.56412,
+        "lng": 98.67142,
+        "sumber": "OpenStreetMap"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.69612,
+          3.60984
+        ]
+      },
+      "properties": {
+        "id": "EDU-MDN-057",
+        "nama_sekolah": "SMP Negeri 13 Medan",
+        "jenjang": "SMP",
+        "status": "Negeri",
+        "kecamatan": "Medan Perjuangan",
+        "alamat": "Jl. Sampali No. 45, Medan Perjuangan",
+        "lat": 3.60984,
+        "lng": 98.69612,
+        "sumber": "OpenStreetMap"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.71842,
+          3.56619
+        ]
+      },
+      "properties": {
+        "id": "EDU-MDN-058",
+        "nama_sekolah": "SMP Negeri 14 Medan",
+        "jenjang": "SMP",
+        "status": "Negeri",
+        "kecamatan": "Medan Denai",
+        "alamat": "Jl. Pelajar Timur No. 264, Medan Denai",
+        "lat": 3.56619,
+        "lng": 98.71842,
+        "sumber": "OpenStreetMap"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.70591,
+          3.57784
+        ]
+      },
+      "properties": {
+        "id": "EDU-MDN-059",
+        "nama_sekolah": "SMP Negeri 15 Medan",
+        "jenjang": "SMP",
+        "status": "Negeri",
+        "kecamatan": "Medan Area",
+        "alamat": "Jl. Pemuda Baru No. 8, Medan Area",
+        "lat": 3.57784,
+        "lng": 98.70591,
+        "sumber": "OpenStreetMap"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.66248,
+          3.61392
+        ]
+      },
+      "properties": {
+        "id": "EDU-MDN-060",
+        "nama_sekolah": "SMP Negeri 16 Medan",
+        "jenjang": "SMP",
+        "status": "Negeri",
+        "kecamatan": "Medan Barat",
+        "alamat": "Jl. Karya II Karang Berombak, Medan Barat",
+        "lat": 3.61392,
+        "lng": 98.66248,
+        "sumber": "OpenStreetMap"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.71291,
+          3.60742
+        ]
+      },
+      "properties": {
+        "id": "EDU-MDN-061",
+        "nama_sekolah": "SMP Negeri 17 Medan",
+        "jenjang": "SMP",
+        "status": "Negeri",
+        "kecamatan": "Medan Tembung",
+        "alamat": "Jl. Kapten M. Jamil Lubis No. 108, Medan Tembung",
+        "lat": 3.60742,
+        "lng": 98.71291,
+        "sumber": "OpenStreetMap"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.63719,
+          3.61482
+        ]
+      },
+      "properties": {
+        "id": "EDU-MDN-062",
+        "nama_sekolah": "SMP Negeri 18 Medan",
+        "jenjang": "SMP",
+        "status": "Negeri",
+        "kecamatan": "Medan Helvetia",
+        "alamat": "Jl. Kemuning Raya Perumnas Helvetia, Medan Helvetia",
+        "lat": 3.61482,
+        "lng": 98.63719,
+        "sumber": "OpenStreetMap"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.67124,
+          3.67418
+        ]
+      },
+      "properties": {
+        "id": "EDU-MDN-063",
+        "nama_sekolah": "SMP Negeri 19 Medan",
+        "jenjang": "SMP",
+        "status": "Negeri",
+        "kecamatan": "Medan Deli",
+        "alamat": "Jl. Yos Sudarso KM 10,5, Medan Deli",
+        "lat": 3.67418,
+        "lng": 98.67124,
+        "sumber": "OpenStreetMap"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.68614,
+          3.71592
+        ]
+      },
+      "properties": {
+        "id": "EDU-MDN-064",
+        "nama_sekolah": "SMP Negeri 20 Medan",
+        "jenjang": "SMP",
+        "status": "Negeri",
+        "kecamatan": "Medan Labuhan",
+        "alamat": "Jl. Besar Martubung, Medan Labuhan",
+        "lat": 3.71592,
+        "lng": 98.68614,
+        "sumber": "OpenStreetMap"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.62518,
+          3.50892
+        ]
+      },
+      "properties": {
+        "id": "EDU-MDN-065",
+        "nama_sekolah": "SMP Negeri 21 Medan",
+        "jenjang": "SMP",
+        "status": "Negeri",
+        "kecamatan": "Medan Tuntungan",
+        "alamat": "Jl. Bunga Rampai IV, Medan Tuntungan",
+        "lat": 3.50892,
+        "lng": 98.62518,
+        "sumber": "OpenStreetMap"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.72619,
+          3.56482
+        ]
+      },
+      "properties": {
+        "id": "EDU-MDN-066",
+        "nama_sekolah": "SMP Negeri 23 Medan",
+        "jenjang": "SMP",
+        "status": "Negeri",
+        "kecamatan": "Medan Denai",
+        "alamat": "Jl. Raya Menteng No. 2, Medan Denai",
+        "lat": 3.56482,
+        "lng": 98.72619,
+        "sumber": "OpenStreetMap"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.71942,
+          3.61519
+        ]
+      },
+      "properties": {
+        "id": "EDU-MDN-067",
+        "nama_sekolah": "SMP Negeri 27 Medan",
+        "jenjang": "SMP",
+        "status": "Negeri",
+        "kecamatan": "Medan Tembung",
+        "alamat": "Jl. Pancing Pasar IV, Medan Tembung",
+        "lat": 3.61519,
+        "lng": 98.71942,
+        "sumber": "OpenStreetMap"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.61894,
+          3.58612
+        ]
+      },
+      "properties": {
+        "id": "EDU-MDN-068",
+        "nama_sekolah": "SMP Negeri 30 Medan",
+        "jenjang": "SMP",
+        "status": "Negeri",
+        "kecamatan": "Medan Sunggal",
+        "alamat": "Jl. Sunggal Gang Balai Desa, Medan Sunggal",
+        "lat": 3.58612,
+        "lng": 98.61894,
+        "sumber": "OpenStreetMap"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.67542,
+          3.53184
+        ]
+      },
+      "properties": {
+        "id": "EDU-MDN-069",
+        "nama_sekolah": "SMP Negeri 34 Medan",
+        "jenjang": "SMP",
+        "status": "Negeri",
+        "kecamatan": "Medan Johor",
+        "alamat": "Jl. Karya Tani No. 31, Medan Johor",
+        "lat": 3.53184,
+        "lng": 98.67542,
+        "sumber": "OpenStreetMap"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.64491,
+          3.69812
+        ]
+      },
+      "properties": {
+        "id": "EDU-MDN-070",
+        "nama_sekolah": "SMP Negeri 38 Medan",
+        "jenjang": "SMP",
+        "status": "Negeri",
+        "kecamatan": "Medan Marelan",
+        "alamat": "Jl. Marelan VII Pasar I Tengah, Medan Marelan",
+        "lat": 3.69812,
+        "lng": 98.64491,
+        "sumber": "OpenStreetMap"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.63912,
+          3.55842
+        ]
+      },
+      "properties": {
+        "id": "EDU-MDN-071",
+        "nama_sekolah": "SMP Negeri 40 Medan",
+        "jenjang": "SMP",
+        "status": "Negeri",
+        "kecamatan": "Medan Selayang",
+        "alamat": "Jl. Bunga Cempaka No. 16, Medan Selayang",
+        "lat": 3.55842,
+        "lng": 98.63912,
+        "sumber": "OpenStreetMap"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.66912,
+          3.58724
+        ]
+      },
+      "properties": {
+        "id": "EDU-MDN-072",
+        "nama_sekolah": "SMP Swasta Santo Thomas 1 Medan",
+        "jenjang": "SMP",
+        "status": "Swasta",
+        "kecamatan": "Medan Petisah",
+        "alamat": "Jl. S. Parman No. 109, Medan Petisah",
+        "lat": 3.58724,
+        "lng": 98.66912,
+        "sumber": "OpenStreetMap"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.69184,
+          3.58314
+        ]
+      },
+      "properties": {
+        "id": "EDU-MDN-073",
+        "nama_sekolah": "SMP Swasta Sutomo 1 Medan",
+        "jenjang": "SMP",
+        "status": "Swasta",
+        "kecamatan": "Medan Kota",
+        "alamat": "Jl. Letkol Martinus Lubis No. 7, Medan Kota",
+        "lat": 3.58314,
+        "lng": 98.69184,
+        "sumber": "OpenStreetMap"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.67742,
+          3.57918
+        ]
+      },
+      "properties": {
+        "id": "EDU-MDN-074",
+        "nama_sekolah": "SMP Swasta Harapan 1 Medan",
+        "jenjang": "SMP",
+        "status": "Swasta",
+        "kecamatan": "Medan Maimun",
+        "alamat": "Jl. Imam Bonjol No. 35, Medan Maimun",
+        "lat": 3.57918,
+        "lng": 98.67742,
+        "sumber": "OpenStreetMap"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.67118,
+          3.57842
+        ]
+      },
+      "properties": {
+        "id": "EDU-MDN-075",
+        "nama_sekolah": "SMP Swasta Methodist 1 Medan",
+        "jenjang": "SMP",
+        "status": "Swasta",
+        "kecamatan": "Medan Baru",
+        "alamat": "Jl. Hang Tuah No. 4, Medan Baru",
+        "lat": 3.57842,
+        "lng": 98.67118,
+        "sumber": "OpenStreetMap"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.66248,
+          3.52084
+        ]
+      },
+      "properties": {
+        "id": "EDU-MDN-076",
+        "nama_sekolah": "SMP Swasta Al-Azhar Medan",
+        "jenjang": "SMP",
+        "status": "Swasta",
+        "kecamatan": "Medan Johor",
+        "alamat": "Jl. Pintu Air IV No. 214, Medan Johor",
+        "lat": 3.52084,
+        "lng": 98.66248,
+        "sumber": "OpenStreetMap"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.63751,
+          3.57241
+        ]
+      },
+      "properties": {
+        "id": "EDU-MDN-077",
+        "nama_sekolah": "SMP Swasta Shafiyyatul Amaliyyah",
+        "jenjang": "SMP",
+        "status": "Swasta",
+        "kecamatan": "Medan Sunggal",
+        "alamat": "Jl. Setia Budi No. 191, Medan Sunggal",
+        "lat": 3.57241,
+        "lng": 98.63751,
+        "sumber": "OpenStreetMap"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.62491,
+          3.60618
+        ]
+      },
+      "properties": {
+        "id": "EDU-MDN-078",
+        "nama_sekolah": "SMP Swasta Ahmad Yani Binjai-Medan",
+        "jenjang": "SMP",
+        "status": "Swasta",
+        "kecamatan": "Medan Helvetia",
+        "alamat": "Jl. Klambir V No. 44, Medan Helvetia",
+        "lat": 3.60618,
+        "lng": 98.62491,
+        "sumber": "OpenStreetMap"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.69918,
+          3.58042
+        ]
+      },
+      "properties": {
+        "id": "EDU-MDN-079",
+        "nama_sekolah": "SMP Swasta Muhammadiyah 1 Medan",
+        "jenjang": "SMP",
+        "status": "Swasta",
+        "kecamatan": "Medan Area",
+        "alamat": "Jl. Demak No. 3, Medan Area",
+        "lat": 3.58042,
+        "lng": 98.69918,
+        "sumber": "OpenStreetMap"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.70741,
+          3.54892
+        ]
+      },
+      "properties": {
+        "id": "EDU-MDN-080",
+        "nama_sekolah": "SMP Swasta Al-Washliyah 8 Medan",
+        "jenjang": "SMP",
+        "status": "Swasta",
+        "kecamatan": "Medan Amplas",
+        "alamat": "Jl. Garu II-B No. 93, Medan Amplas",
+        "lat": 3.54892,
+        "lng": 98.70741,
+        "sumber": "OpenStreetMap"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.65418,
+          3.68642
+        ]
+      },
+      "properties": {
+        "id": "EDU-MDN-081",
+        "nama_sekolah": "SMP Swasta Budi Agung Medan",
+        "jenjang": "SMP",
+        "status": "Swasta",
+        "kecamatan": "Medan Marelan",
+        "alamat": "Jl. Platina Raya No. 7, Medan Marelan",
+        "lat": 3.68642,
+        "lng": 98.65418,
+        "sumber": "OpenStreetMap"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.64192,
+          3.59142
+        ]
+      },
+      "properties": {
+        "id": "EDU-MDN-082",
+        "nama_sekolah": "SMP Swasta Panca Budi Medan",
+        "jenjang": "SMP",
+        "status": "Swasta",
+        "kecamatan": "Medan Sunggal",
+        "alamat": "Jl. Jenderal Gatot Subroto KM 4,5, Medan Sunggal",
+        "lat": 3.59142,
+        "lng": 98.64192,
+        "sumber": "OpenStreetMap"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.67214,
+          3.58391
+        ]
+      },
+      "properties": {
+        "id": "EDU-MDN-083",
+        "nama_sekolah": "SMA Negeri 1 Medan",
+        "jenjang": "SMA/SMK",
+        "status": "Negeri",
+        "kecamatan": "Medan Petisah",
+        "alamat": "Jl. Teuku Cik Ditiro No. 1, Medan Petisah",
+        "lat": 3.58391,
+        "lng": 98.67214,
+        "sumber": "OpenStreetMap"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.66918,
+          3.56124
+        ]
+      },
+      "properties": {
+        "id": "EDU-MDN-084",
+        "nama_sekolah": "SMA Negeri 2 Medan",
+        "jenjang": "SMA/SMK",
+        "status": "Negeri",
+        "kecamatan": "Medan Polonia",
+        "alamat": "Jl. Karangsari No. 435, Medan Polonia",
+        "lat": 3.56124,
+        "lng": 98.66918,
+        "sumber": "OpenStreetMap"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.67742,
+          3.62319
+        ]
+      },
+      "properties": {
+        "id": "EDU-MDN-085",
+        "nama_sekolah": "SMA Negeri 3 Medan",
+        "jenjang": "SMA/SMK",
+        "status": "Negeri",
+        "kecamatan": "Medan Timur",
+        "alamat": "Jl. Budi Kemasyarakatan No. 3, Medan Timur",
+        "lat": 3.62319,
+        "lng": 98.67742,
+        "sumber": "OpenStreetMap"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.66219,
+          3.59318
+        ]
+      },
+      "properties": {
+        "id": "EDU-MDN-086",
+        "nama_sekolah": "SMA Negeri 4 Medan",
+        "jenjang": "SMA/SMK",
+        "status": "Negeri",
+        "kecamatan": "Medan Petisah",
+        "alamat": "Jl. Gelas No. 12, Medan Petisah",
+        "lat": 3.59318,
+        "lng": 98.66219,
+        "sumber": "OpenStreetMap"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.69745,
+          3.56942
+        ]
+      },
+      "properties": {
+        "id": "EDU-MDN-087",
+        "nama_sekolah": "SMA Negeri 5 Medan",
+        "jenjang": "SMA/SMK",
+        "status": "Negeri",
+        "kecamatan": "Medan Kota",
+        "alamat": "Jl. Pelajar No. 17, Medan Kota",
+        "lat": 3.56942,
+        "lng": 98.69745,
+        "sumber": "OpenStreetMap"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.70192,
+          3.57542
+        ]
+      },
+      "properties": {
+        "id": "EDU-MDN-088",
+        "nama_sekolah": "SMA Negeri 6 Medan",
+        "jenjang": "SMA/SMK",
+        "status": "Negeri",
+        "kecamatan": "Medan Area",
+        "alamat": "Jl. Ansari No. 34, Medan Area",
+        "lat": 3.57542,
+        "lng": 98.70192,
+        "sumber": "OpenStreetMap"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.68419,
+          3.59892
+        ]
+      },
+      "properties": {
+        "id": "EDU-MDN-089",
+        "nama_sekolah": "SMA Negeri 7 Medan",
+        "jenjang": "SMA/SMK",
+        "status": "Negeri",
+        "kecamatan": "Medan Perjuangan",
+        "alamat": "Jl. Timor No. 36, Medan Perjuangan",
+        "lat": 3.59892,
+        "lng": 98.68419,
+        "sumber": "OpenStreetMap"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.69945,
+          3.61142
+        ]
+      },
+      "properties": {
+        "id": "EDU-MDN-090",
+        "nama_sekolah": "SMA Negeri 8 Medan",
+        "jenjang": "SMA/SMK",
+        "status": "Negeri",
+        "kecamatan": "Medan Perjuangan",
+        "alamat": "Jl. Sampali No. 23, Medan Perjuangan",
+        "lat": 3.61142,
+        "lng": 98.69945,
+        "sumber": "OpenStreetMap"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.67942,
+          3.72481
+        ]
+      },
+      "properties": {
+        "id": "EDU-MDN-091",
+        "nama_sekolah": "SMA Negeri 9 Medan",
+        "jenjang": "SMA/SMK",
+        "status": "Negeri",
+        "kecamatan": "Medan Labuhan",
+        "alamat": "Jl. Sei Mati No. 799, Medan Labuhan",
+        "lat": 3.72481,
+        "lng": 98.67942,
+        "sumber": "OpenStreetMap"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.69284,
+          3.57912
+        ]
+      },
+      "properties": {
+        "id": "EDU-MDN-092",
+        "nama_sekolah": "SMA Negeri 10 Medan",
+        "jenjang": "SMA/SMK",
+        "status": "Negeri",
+        "kecamatan": "Medan Kota",
+        "alamat": "Jl. Tilak No. 108, Medan Kota",
+        "lat": 3.57912,
+        "lng": 98.69284,
+        "sumber": "OpenStreetMap"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.71842,
+          3.60018
+        ]
+      },
+      "properties": {
+        "id": "EDU-MDN-093",
+        "nama_sekolah": "SMA Negeri 11 Medan",
+        "jenjang": "SMA/SMK",
+        "status": "Negeri",
+        "kecamatan": "Medan Tembung",
+        "alamat": "Jl. Pertiwi No. 93, Medan Tembung",
+        "lat": 3.60018,
+        "lng": 98.71842,
+        "sumber": "OpenStreetMap"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.63892,
+          3.60481
+        ]
+      },
+      "properties": {
+        "id": "EDU-MDN-094",
+        "nama_sekolah": "SMA Negeri 12 Medan",
+        "jenjang": "SMA/SMK",
+        "status": "Negeri",
+        "kecamatan": "Medan Helvetia",
+        "alamat": "Jl. Cempaka No. 75, Medan Helvetia",
+        "lat": 3.60481,
+        "lng": 98.63892,
+        "sumber": "OpenStreetMap"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.68192,
+          3.52491
+        ]
+      },
+      "properties": {
+        "id": "EDU-MDN-095",
+        "nama_sekolah": "SMA Negeri 13 Medan",
+        "jenjang": "SMA/SMK",
+        "status": "Negeri",
+        "kecamatan": "Medan Johor",
+        "alamat": "Jl. Brigjen Zein Hamid KM 7, Medan Johor",
+        "lat": 3.52491,
+        "lng": 98.68192,
+        "sumber": "OpenStreetMap"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.72184,
+          3.56791
+        ]
+      },
+      "properties": {
+        "id": "EDU-MDN-096",
+        "nama_sekolah": "SMA Negeri 14 Medan",
+        "jenjang": "SMA/SMK",
+        "status": "Negeri",
+        "kecamatan": "Medan Denai",
+        "alamat": "Jl. Pelajar Timur Gang Darmo, Medan Denai",
+        "lat": 3.56791,
+        "lng": 98.72184,
+        "sumber": "OpenStreetMap"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.62918,
+          3.57742
+        ]
+      },
+      "properties": {
+        "id": "EDU-MDN-097",
+        "nama_sekolah": "SMA Negeri 15 Medan",
+        "jenjang": "SMA/SMK",
+        "status": "Negeri",
+        "kecamatan": "Medan Sunggal",
+        "alamat": "Jl. Sekolah Pembangunan No. 7-A, Medan Sunggal",
+        "lat": 3.57742,
+        "lng": 98.62918,
+        "sumber": "OpenStreetMap"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.65128,
+          3.70142
+        ]
+      },
+      "properties": {
+        "id": "EDU-MDN-098",
+        "nama_sekolah": "SMA Negeri 16 Medan",
+        "jenjang": "SMA/SMK",
+        "status": "Negeri",
+        "kecamatan": "Medan Marelan",
+        "alamat": "Jl. Kapten Rahmad Buddin, Medan Marelan",
+        "lat": 3.70142,
+        "lng": 98.65128,
+        "sumber": "OpenStreetMap"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.61789,
+          3.50542
+        ]
+      },
+      "properties": {
+        "id": "EDU-MDN-099",
+        "nama_sekolah": "SMA Negeri 17 Medan",
+        "jenjang": "SMA/SMK",
+        "status": "Negeri",
+        "kecamatan": "Medan Tuntungan",
+        "alamat": "Jl. Jamin Ginting KM 13,5, Medan Tuntungan",
+        "lat": 3.50542,
+        "lng": 98.61789,
+        "sumber": "OpenStreetMap"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.64512,
+          3.56184
+        ]
+      },
+      "properties": {
+        "id": "EDU-MDN-100",
+        "nama_sekolah": "SMA Negeri 18 Medan",
+        "jenjang": "SMA/SMK",
+        "status": "Negeri",
+        "kecamatan": "Medan Selayang",
+        "alamat": "Jl. Wahid Hasyim No. 142, Medan Selayang",
+        "lat": 3.56184,
+        "lng": 98.64512,
+        "sumber": "OpenStreetMap"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.67418,
+          3.73124
+        ]
+      },
+      "properties": {
+        "id": "EDU-MDN-101",
+        "nama_sekolah": "SMA Negeri 19 Medan",
+        "jenjang": "SMA/SMK",
+        "status": "Negeri",
+        "kecamatan": "Medan Labuhan",
+        "alamat": "Jl. Seruwai Sei Mati, Medan Labuhan",
+        "lat": 3.73124,
+        "lng": 98.67418,
+        "sumber": "OpenStreetMap"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.69342,
+          3.77618
+        ]
+      },
+      "properties": {
+        "id": "EDU-MDN-102",
+        "nama_sekolah": "SMA Negeri 20 Medan",
+        "jenjang": "SMA/SMK",
+        "status": "Negeri",
+        "kecamatan": "Medan Belawan",
+        "alamat": "Jl. Bagan Deli No. 1, Medan Belawan",
+        "lat": 3.77618,
+        "lng": 98.69342,
+        "sumber": "OpenStreetMap"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.72194,
+          3.53642
+        ]
+      },
+      "properties": {
+        "id": "EDU-MDN-103",
+        "nama_sekolah": "SMA Negeri 21 Medan",
+        "jenjang": "SMA/SMK",
+        "status": "Negeri",
+        "kecamatan": "Medan Amplas",
+        "alamat": "Jl. Kramat Indah No. 11, Medan Amplas",
+        "lat": 3.53642,
+        "lng": 98.72194,
+        "sumber": "OpenStreetMap"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.67741,
+          3.58492
+        ]
+      },
+      "properties": {
+        "id": "EDU-MDN-104",
+        "nama_sekolah": "SMK Negeri 1 Medan",
+        "jenjang": "SMA/SMK",
+        "status": "Negeri",
+        "kecamatan": "Medan Baru",
+        "alamat": "Jl. Sindoro No. 1, Medan Baru",
+        "lat": 3.58492,
+        "lng": 98.67741,
+        "sumber": "OpenStreetMap"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.69142,
+          3.54984
+        ]
+      },
+      "properties": {
+        "id": "EDU-MDN-105",
+        "nama_sekolah": "SMK Negeri 2 Medan",
+        "jenjang": "SMA/SMK",
+        "status": "Negeri",
+        "kecamatan": "Medan Timur",
+        "alamat": "Jl. STM No. 12-A, Medan Timur",
+        "lat": 3.54984,
+        "lng": 98.69142,
+        "sumber": "OpenStreetMap"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.69218,
+          3.55041
+        ]
+      },
+      "properties": {
+        "id": "EDU-MDN-106",
+        "nama_sekolah": "SMK Negeri 3 Medan",
+        "jenjang": "SMA/SMK",
+        "status": "Negeri",
+        "kecamatan": "Medan Timur",
+        "alamat": "Jl. STM No. 12-B, Medan Timur",
+        "lat": 3.55041,
+        "lng": 98.69218,
+        "sumber": "OpenStreetMap"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.68914,
+          3.60342
+        ]
+      },
+      "properties": {
+        "id": "EDU-MDN-107",
+        "nama_sekolah": "SMK Negeri 4 Medan",
+        "jenjang": "SMA/SMK",
+        "status": "Negeri",
+        "kecamatan": "Medan Timur",
+        "alamat": "Jl. Sei Kera No. 132, Medan Timur",
+        "lat": 3.60342,
+        "lng": 98.68914,
+        "sumber": "OpenStreetMap"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.69381,
+          3.54812
+        ]
+      },
+      "properties": {
+        "id": "EDU-MDN-108",
+        "nama_sekolah": "SMK Negeri 7 Medan",
+        "jenjang": "SMA/SMK",
+        "status": "Negeri",
+        "kecamatan": "Medan Amplas",
+        "alamat": "Jl. STM No. 12-E, Medan Amplas",
+        "lat": 3.54812,
+        "lng": 98.69381,
+        "sumber": "OpenStreetMap"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.65128,
+          3.56542
+        ]
+      },
+      "properties": {
+        "id": "EDU-MDN-109",
+        "nama_sekolah": "SMK Negeri 8 Medan",
+        "jenjang": "SMA/SMK",
+        "status": "Negeri",
+        "kecamatan": "Medan Baru",
+        "alamat": "Jl. Dr. Mansyur No. 79, Medan Baru",
+        "lat": 3.56542,
+        "lng": 98.65128,
+        "sumber": "OpenStreetMap"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.62891,
+          3.59784
+        ]
+      },
+      "properties": {
+        "id": "EDU-MDN-110",
+        "nama_sekolah": "SMK Negeri 9 Medan",
+        "jenjang": "SMA/SMK",
+        "status": "Negeri",
+        "kecamatan": "Medan Helvetia",
+        "alamat": "Jl. Patriot No. 20-A, Medan Helvetia",
+        "lat": 3.59784,
+        "lng": 98.62891,
+        "sumber": "OpenStreetMap"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.67492,
+          3.57712
+        ]
+      },
+      "properties": {
+        "id": "EDU-MDN-111",
+        "nama_sekolah": "SMK Negeri 10 Medan",
+        "jenjang": "SMA/SMK",
+        "status": "Negeri",
+        "kecamatan": "Medan Kota",
+        "alamat": "Jl. Teuku Cik Ditiro No. 57, Medan Kota",
+        "lat": 3.57712,
+        "lng": 98.67492,
+        "sumber": "OpenStreetMap"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.67241,
+          3.65812
+        ]
+      },
+      "properties": {
+        "id": "EDU-MDN-112",
+        "nama_sekolah": "SMK Negeri 11 Medan",
+        "jenjang": "SMA/SMK",
+        "status": "Negeri",
+        "kecamatan": "Medan Deli",
+        "alamat": "Jl. Alumunium Raya No. 60, Medan Deli",
+        "lat": 3.65812,
+        "lng": 98.67241,
+        "sumber": "OpenStreetMap"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.69241,
+          3.58362
+        ]
+      },
+      "properties": {
+        "id": "EDU-MDN-113",
+        "nama_sekolah": "SMA Swasta Sutomo 1 Medan",
+        "jenjang": "SMA/SMK",
+        "status": "Swasta",
+        "kecamatan": "Medan Kota",
+        "alamat": "Jl. Letkol Martinus Lubis No. 7, Medan Kota",
+        "lat": 3.58362,
+        "lng": 98.69241,
+        "sumber": "OpenStreetMap"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.66984,
+          3.58781
+        ]
+      },
+      "properties": {
+        "id": "EDU-MDN-114",
+        "nama_sekolah": "SMA Swasta Santo Thomas 1 Medan",
+        "jenjang": "SMA/SMK",
+        "status": "Swasta",
+        "kecamatan": "Medan Petisah",
+        "alamat": "Jl. S. Parman No. 109, Medan Petisah",
+        "lat": 3.58781,
+        "lng": 98.66984,
+        "sumber": "OpenStreetMap"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.69182,
+          3.58642
+        ]
+      },
+      "properties": {
+        "id": "EDU-MDN-115",
+        "nama_sekolah": "SMA Swasta Methodist 2 Medan",
+        "jenjang": "SMA/SMK",
+        "status": "Swasta",
+        "kecamatan": "Medan Kota",
+        "alamat": "Jl. M.H. Thamrin No. 96, Medan Kota",
+        "lat": 3.58642,
+        "lng": 98.69182,
+        "sumber": "OpenStreetMap"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.67791,
+          3.58042
+        ]
+      },
+      "properties": {
+        "id": "EDU-MDN-116",
+        "nama_sekolah": "SMA Swasta Harapan 1 Medan",
+        "jenjang": "SMA/SMK",
+        "status": "Swasta",
+        "kecamatan": "Medan Maimun",
+        "alamat": "Jl. Imam Bonjol No. 35, Medan Maimun",
+        "lat": 3.58042,
+        "lng": 98.67791,
+        "sumber": "OpenStreetMap"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.66312,
+          3.52019
+        ]
+      },
+      "properties": {
+        "id": "EDU-MDN-117",
+        "nama_sekolah": "SMA Swasta Al-Azhar Medan",
+        "jenjang": "SMA/SMK",
+        "status": "Swasta",
+        "kecamatan": "Medan Johor",
+        "alamat": "Jl. Pintu Air IV No. 214, Medan Johor",
+        "lat": 3.52019,
+        "lng": 98.66312,
+        "sumber": "OpenStreetMap"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.63812,
+          3.57294
+        ]
+      },
+      "properties": {
+        "id": "EDU-MDN-118",
+        "nama_sekolah": "SMA Swasta Shafiyyatul Amaliyyah",
+        "jenjang": "SMA/SMK",
+        "status": "Swasta",
+        "kecamatan": "Medan Sunggal",
+        "alamat": "Jl. Setia Budi No. 191, Medan Sunggal",
+        "lat": 3.57294,
+        "lng": 98.63812,
+        "sumber": "OpenStreetMap"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.62148,
+          3.51942
+        ]
+      },
+      "properties": {
+        "id": "EDU-MDN-119",
+        "nama_sekolah": "SMK Swasta Telkom 1 Medan",
+        "jenjang": "SMA/SMK",
+        "status": "Swasta",
+        "kecamatan": "Medan Tuntungan",
+        "alamat": "Jl. Jamin Ginting KM 11,5, Medan Tuntungan",
+        "lat": 3.51942,
+        "lng": 98.62148,
+        "sumber": "OpenStreetMap"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.70642,
+          3.61492
+        ]
+      },
+      "properties": {
+        "id": "EDU-MDN-120",
+        "nama_sekolah": "SMK Swasta Tritech Informatika Medan",
+        "jenjang": "SMA/SMK",
+        "status": "Swasta",
+        "kecamatan": "Medan Denai",
+        "alamat": "Jl. Bhayangkara No. 484, Medan Denai",
+        "lat": 3.61492,
+        "lng": 98.70642,
+        "sumber": "OpenStreetMap"
+      }
+    }
+  ]
+}

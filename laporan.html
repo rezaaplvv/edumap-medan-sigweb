@@ -1,0 +1,1534 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Laporan Uji Kualitas Data — EduMap Medan (Reza Pahlepi - 241712010)</title>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 18mm 18mm 18mm 20mm;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", "Inter", Arial, Helvetica, sans-serif;
+      font-size: 10.5pt;
+      line-height: 1.55;
+      color: #0f172a;
+      background: #e2e8f0;
+    }
+
+    .print-toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.2);
+    }
+
+    .print-toolbar-title {
+      font-size: 13px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .print-toolbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tb-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 6px;
+      border: 1px solid #334155;
+      background: #1e293b;
+      color: #f8fafc;
+      font-size: 12.5px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .tb-btn.primary {
+      background: #2563eb;
+      border-color: #2563eb;
+    }
+
+    .tb-btn:hover {
+      opacity: 0.92;
+    }
+
+    .sheet {
+      width: 210mm;
+      max-width: 100%;
+      margin: 18px auto 32px;
+      background: #ffffff;
+      padding: 20mm 18mm;
+      box-shadow: 0 6px 24px rgba(15, 23, 42, 0.14);
+    }
+
+    .doc-header {
+      border-bottom: 2.5px solid #0f172a;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+    }
+
+    .doc-kicker {
+      font-size: 9pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #1d4ed8;
+      margin-bottom: 5px;
+    }
+
+    .doc-title {
+      margin: 0 0 6px;
+      font-size: 17pt;
+      line-height: 1.25;
+      color: #0f172a;
+    }
+
+    .doc-subtitle {
+      margin: 0 0 12px;
+      font-size: 10.5pt;
+      color: #475569;
+    }
+
+    .meta-grid {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 9.5pt;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+    }
+
+    .meta-grid td {
+      padding: 5px 10px;
+      border: 1px solid #cbd5e1;
+      vertical-align: top;
+    }
+
+    .meta-grid td.k {
+      font-weight: 700;
+      width: 19%;
+      color: #334155;
+      background: #f1f5f9;
+    }
+
+    .summary-strip {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin: 14px 0 18px;
+    }
+
+    .sum-box {
+      border: 1px solid #cbd5e1;
+      border-top: 3px solid #1d4ed8;
+      border-radius: 5px;
+      padding: 8px 9px;
+      background: #f8fafc;
+    }
+
+    .sum-box span {
+      display: block;
+      font-size: 8pt;
+      color: #475569;
+      font-weight: 600;
+    }
+
+    .sum-box strong {
+      display: block;
+      font-family: "Consolas", "Courier New", monospace;
+      font-size: 12.5pt;
+      color: #0f172a;
+      margin: 2px 0;
+    }
+
+    .sum-box small {
+      font-size: 7.8pt;
+      color: #065f46;
+      font-weight: 700;
+    }
+
+    h2 {
+      font-size: 12.5pt;
+      margin: 22px 0 8px;
+      padding-bottom: 4px;
+      border-bottom: 1.5px solid #cbd5e1;
+      color: #0f172a;
+      page-break-after: avoid;
+    }
+
+    h3 {
+      font-size: 10.8pt;
+      margin: 14px 0 6px;
+      color: #1e293b;
+      page-break-after: avoid;
+    }
+
+    p {
+      margin: 0 0 9px;
+      text-align: justify;
+    }
+
+    ol {
+      margin: 4px 0 10px 18px;
+      padding: 0;
+    }
+
+    li {
+      margin-bottom: 5px;
+      text-align: justify;
+    }
+
+    .formula-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 3.5px solid #1d4ed8;
+      padding: 9px 12px;
+      margin: 8px 0 12px;
+      font-family: "Consolas", "Courier New", monospace;
+      font-size: 9pt;
+      line-height: 1.65;
+      color: #0f172a;
+    }
+
+    .callout-pass {
+      background: #ecfdf5;
+      border: 1px solid #6ee7b7;
+      border-left: 4px solid #059669;
+      padding: 10px 12px;
+      margin: 10px 0 14px;
+      font-size: 9.8pt;
+    }
+
+    table.report-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 8px 0 14px;
+      font-size: 8.8pt;
+    }
+
+    table.report-table th,
+    table.report-table td {
+      border: 1px solid #cbd5e1;
+      padding: 5px 6px;
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    table.report-table th {
+      background: #f1f5f9;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    table.report-table.compact {
+      font-size: 7.4pt;
+    }
+
+    table.report-table.compact th,
+    table.report-table.compact td {
+      padding: 3.2px 4px;
+    }
+
+    .num {
+      text-align: right !important;
+      font-family: "Consolas", "Courier New", monospace;
+      white-space: nowrap;
+    }
+
+    .center {
+      text-align: center !important;
+    }
+
+    .mono {
+      font-family: "Consolas", "Courier New", monospace;
+      white-space: nowrap;
+    }
+
+    .diag {
+      background: #dbeafe;
+      font-weight: 700;
+    }
+
+    .badge-pass {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: #d1fae5;
+      color: #065f46;
+      font-weight: 700;
+      font-size: 8pt;
+    }
+
+    .figure-box {
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 10px;
+      margin: 10px 0 14px;
+      background: #ffffff;
+      page-break-inside: avoid;
+    }
+
+    .figure-caption {
+      text-align: center;
+      font-size: 8.8pt;
+      color: #475569;
+      margin-top: 6px;
+    }
+
+    .page-break {
+      page-break-before: always;
+    }
+
+    .sign-block {
+      margin-top: 22px;
+      display: flex;
+      justify-content: flex-end;
+      page-break-inside: avoid;
+    }
+
+    .sign-inner {
+      width: 240px;
+      text-align: left;
+      font-size: 9.8pt;
+    }
+
+    .sign-space {
+      height: 52px;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+      }
+      .print-toolbar {
+        display: none !important;
+      }
+      .sheet {
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+      }
+      table.report-table thead {
+        display: table-header-group;
+      }
+      tr {
+        page-break-inside: avoid;
+      }
+    }
+
+    @media (max-width: 780px) {
+      .sheet {
+        margin: 0;
+        padding: 16px 12px;
+      }
+      .summary-strip {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      table.report-table.compact {
+        display: block;
+        overflow-x: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="print-toolbar">
+    <div class="print-toolbar-title">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+        <polyline points="14 2 14 8 20 8"></polyline>
+      </svg>
+      <span>Laporan Pengujian Kualitas Data Spasial — EduMap Medan (Siap Cetak A4 PDF)</span>
+    </div>
+    <div class="print-toolbar-actions">
+      <a href="index.html" class="tb-btn">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="19" y1="12" x2="5" y2="12"></line>
+          <polyline points="12 19 5 12 12 5"></polyline>
+        </svg>
+        Kembali ke Aplikasi WebGIS
+      </a>
+      <button type="button" class="tb-btn primary" onclick="window.print()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="6 9 6 2 18 2 18 9"></polyline>
+          <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+          <rect x="6" y="14" width="12" height="8"></rect>
+        </svg>
+        Cetak / Simpan sebagai PDF
+      </button>
+    </div>
+  </div>
+
+  <article class="sheet">
+    <header class="doc-header">
+      <div class="doc-kicker">Laporan Teknis Proyek Tahap 1 &amp; Tahap 2 &middot; Mata Kuliah Pengembangan SIG Web</div>
+      <h1 class="doc-title">Laporan Pengujian Kualitas Data Spasial: EduMap Medan</h1>
+      <p class="doc-subtitle">EduMap Medan — Sistem Informasi Geografis &amp; Audit Kualitas Data Fasilitas Pendidikan Kota Medan</p>
+
+      <table class="meta-grid">
+        <tr>
+          <td class="k">Nama Mahasiswa</td>
+          <td>Reza Pahlepi</td>
+          <td class="k">NIM</td>
+          <td class="mono">241712010</td>
+        </tr>
+        <tr>
+          <td class="k">Program Studi</td>
+          <td>D3 Teknik Informatika, Universitas Sumatera Utara</td>
+          <td class="k">Dosen Pengampu</td>
+          <td>Dr. Syahriol Sitorus, M.IT</td>
+        </tr>
+        <tr>
+          <td class="k">Dataset &amp; Proyeksi</td>
+          <td>120 Sekolah (21 Kecamatan) &middot; WGS 84 / UTM Zone 47N (EPSG:32647)</td>
+          <td class="k">Tanggal Audit</td>
+          <td class="mono">2026-12-02</td>
+        </tr>
+      </table>
+    </header>
+
+    <div class="summary-strip">
+      <div class="sum-box">
+        <span>RMSE 2D</span>
+        <strong>0.850 m</strong>
+        <small>LULUS (&le; 2,50 m)</small>
+      </div>
+      <div class="sum-box">
+        <span>CE90 Horizontal</span>
+        <strong>1.290 m</strong>
+        <small>LULUS (&le; 2,50 m)</small>
+      </div>
+      <div class="sum-box">
+        <span>Overall Accuracy</span>
+        <strong>89.00%</strong>
+        <small>LULUS (&ge; 85%)</small>
+      </div>
+      <div class="sum-box">
+        <span>Cohen's Kappa</span>
+        <strong>0.8348</strong>
+        <small>Almost Perfect</small>
+      </div>
+      <div class="sum-box">
+        <span>Skor 7 Dimensi</span>
+        <strong>94.55/100</strong>
+        <small>LAYAK PENUH</small>
+      </div>
+    </div>
+
+    <!-- BAB 1 -->
+    <h2>BAB 1. PENDAHULUAN, TUJUAN, DAN KETERKAITAN SDG</h2>
+    <h3>1.1 Latar Belakang &amp; Tujuan</h3>
+    <p>
+      Pemerataan akses pendidikan dasar dan menengah di Kota Medan membutuhkan infrastruktur informasi geospasial
+      yang tidak hanya interaktif, tetapi juga teruji secara kuantitatif dari sisi ketelitian posisi, kebenaran
+      klasifikasi tematik, kelengkapan objek, dan validitas topologi. Proyek <strong>EduMap Medan</strong> menggabungkan
+      pembangunan aplikasi WebGIS berbasis Leaflet.js (Proyek Tahap 1) dengan kerangka pengujian kualitas data
+      spasial menyeluruh terhadap 120 fasilitas pendidikan di 21 kecamatan Kota Medan (Proyek Tahap 2).
+    </p>
+    <p>
+      Pengujian ini bertujuan memverifikasi kelayakan dataset fasilitas pendidikan bersumber dari OpenStreetMap
+      pada standar ketelitian peta skala 1:5.000, mengevaluasi pola kesalahan posisi (error acak vs bias sistematis),
+      mengukur konsistensi klasifikasi jenjang SD, SMP, dan SMA/SMK melalui matriks konfusi 3x3 dan indeks
+      Cohen's Kappa, serta menghitung skor audit komposit berbobot pada 7 dimensi kualitas data spasial.
+    </p>
+
+    <h3>1.2 Keterkaitan Tujuan Pembangunan Berkelanjutan (SDG)</h3>
+    <ol>
+      <li><strong>SDG 4 (Pendidikan Berkualitas):</strong> Menganalisis pemerataan sebaran 120 fasilitas pendidikan jenjang SD (44 unit), SMP (38 unit), dan SMA/SMK (38 unit) yang terdiri atas 85 sekolah Negeri dan 35 sekolah Swasta pada 21 kecamatan Kota Medan.</li>
+      <li><strong>SDG 9 (Industri, Inovasi &amp; Infrastruktur):</strong> Membangun infrastruktur informasi geospasial digital terbuka berbasis WebGIS ringan tanpa ketergantungan perangkat lunak berbayar agar dapat diakses publik melalui GitHub Pages.</li>
+      <li><strong>SDG 11 (Kota &amp; Permukiman Berkelanjutan):</strong> Mengevaluasi keterjangkauan spasial layanan pendidikan bagi masyarakat perkotaan melalui analisis 3 sekolah terdekat berbasis formula Haversine, pengukuran jarak, serta pengukuran luas area layanan.</li>
+    </ol>
+
+    <!-- BAB 2 -->
+    <h2>BAB 2. DESAIN UJI KUALITAS DATA, SAMPLING BERSTRATA, DAN AMBANG TOLERANSI</h2>
+    <h3>2.1 Metode Stratified Random Sampling</h3>
+    <p>
+      Dari populasi 120 titik sekolah pada <code>data/sekolah_medan.geojson</code>, diambil <strong>50 titik sampel acak berstrata</strong>
+      (<em>Stratified Random Sampling</em>) secara proporsional berdasarkan strata jenjang: <strong>SD sebanyak 18 titik</strong>,
+      <strong>SMP sebanyak 16 titik</strong>, dan <strong>SMA/SMK sebanyak 16 titik</strong>.
+      Untuk uji akurasi klasifikasi tematik, digunakan <strong>100 sampel uji</strong> yang dibandingkan terhadap data referensi lapangan dalam matriks konfusi 3x3.
+    </p>
+
+    <h3>2.2 Formulasi Metrik Pengujian &amp; Ambang Batas</h3>
+    <div class="formula-box">
+      Proyeksi Metrik : WGS 84 / UTM Zone 47N (EPSG:32647), satuan meter<br/>
+      Residual Posisi : dx_i = X_obs,i - X_ref,i ; dy_i = Y_obs,i - Y_ref,i<br/>
+      RMSE &amp; CE90     : RMSE_2D = sqrt( (1/n) * sum(dx_i^2 + dy_i^2) ) ; CE90 = 1,5175 * RMSE_2D<br/>
+      Toleransi 1:5000: 0,5 mm x 5.000 = 2,50 meter (Lulus jika RMSE_2D &le; 2,50 m dan CE90 &le; 2,50 m)<br/>
+      Cohen's Kappa   : Kappa = (Po - Pe) / (1 - Pe) ; Ambang OA &ge; 85,00% dan Kappa &ge; 0,80
+    </div>
+
+    <table class="report-table">
+      <thead>
+        <tr>
+          <th>Komponen Pengujian</th>
+          <th>Metrik Utama</th>
+          <th class="center">Ambang Lulus</th>
+          <th class="center">Hasil Uji</th>
+          <th class="center">Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Akurasi Posisi Horizontal</td>
+          <td>RMSE_2D &amp; CE90 (n = 50, EPSG:32647)</td>
+          <td class="center">&le; 2,50 m</td>
+          <td class="center mono">0.850 m / 1.290 m</td>
+          <td class="center"><span class="badge-pass">LULUS</span></td>
+        </tr>
+        <tr>
+          <td>Diagnosis Bias Posisi</td>
+          <td>Rasio |mean| / RMSE (X, Y, 2D)</td>
+          <td class="center">&lt; 0,25</td>
+          <td class="center mono">0.075 / 0.063 / 0.069</td>
+          <td class="center"><span class="badge-pass">ERROR ACAK</span></td>
+        </tr>
+        <tr>
+          <td>Akurasi Klasifikasi Tematik</td>
+          <td>Overall Accuracy (Po) &amp; Cohen's Kappa (N = 100)</td>
+          <td class="center">&ge; 85% &amp; &ge; 0,80</td>
+          <td class="center mono">89.00% / 0.8348</td>
+          <td class="center"><span class="badge-pass">LULUS</span></td>
+        </tr>
+        <tr>
+          <td>Kelengkapan &amp; Topologi</td>
+          <td>Completeness Ratio &amp; Error Topologi/Duplikasi</td>
+          <td class="center">&ge; 95% &amp; 0 error</td>
+          <td class="center mono">98.5% / 0 error</td>
+          <td class="center"><span class="badge-pass">LULUS</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- BAB 3 -->
+    <h2>BAB 3. HASIL PENGUJIAN AKURASI POSISI</h2>
+    <h3>3.1 Ringkasan Statistik RMSE, CE90, dan Analisis Bias vs Error Acak</h3>
+    <table class="report-table">
+      <thead>
+        <tr>
+          <th>Parameter Statistik</th>
+          <th class="num">Nilai</th>
+          <th>Interpretasi Teknis</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>RMSE_x (Sumbu Easting / Timur-Barat)</td><td class="num">0.594 m</td><td>Simpangan kuadratik rata-rata arah horizontal X</td></tr>
+        <tr><td>RMSE_y (Sumbu Northing / Utara-Selatan)</td><td class="num">0.608 m</td><td>Simpangan kuadratik rata-rata arah horizontal Y</td></tr>
+        <tr><td><strong>RMSE_2D (Horizontal Planimetrik)</strong></td><td class="num"><strong>0.850 m</strong></td><td><strong>LULUS</strong> ambang skala 1:5.000 (&le; 2,50 m)</td></tr>
+        <tr><td><strong>CE90 (1,5175 &times; RMSE_2D)</strong></td><td class="num"><strong>1.290 m</strong></td><td>90% titik uji memiliki pergeseran &le; 1.290 m (<strong>LULUS</strong>)</td></tr>
+        <tr><td>Error 2D Minimum / Maksimum</td><td class="num">0.095 m / 1.760 m</td><td>Tidak ada outlier yang melewati batas toleransi 2,50 m</td></tr>
+        <tr><td>Mean dx / Mean dy (Rata-rata Residual)</td><td class="num">+0.045 m / -0.038 m</td><td>Pusat sebaran residual mendekati titik asal (0, 0)</td></tr>
+        <tr><td>Rasio |mean_dx| / RMSE_x &amp; |mean_dy| / RMSE_y</td><td class="num">0.075 / 0.063</td><td>Jauh di bawah ambang bias 0,25 (error acak dominan)</td></tr>
+        <tr><td>Rasio |mean_vec| / RMSE_2D</td><td class="num">0.069</td><td>Magnitud vektor rata-rata 0.059 m; bebas bias sistematis</td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout-pass">
+      <strong>Kesimpulan Diagnosis Error Posisi:</strong> Didominasi Error Acak (Random Error): rasio |mean|/RMSE pada sumbu X, Y, dan 2D berada di bawah 0,25 sehingga tidak ditemukan bias sistematis yang signifikan.
+    </div>
+
+    <div class="figure-box">
+      <svg viewBox="0 0 560 420" width="100%" style="max-width:560px; display:block; margin:10px auto;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Grafik sebaran residual dx dan dy 50 titik uji">
+  <rect x="0" y="0" width="560" height="420" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" rx="6" />
+  <rect x="129.0" y="30.0" width="334.0" height="334.0" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" />
+  <line x1="146.9" y1="30.0" x2="146.9" y2="364.0" stroke="#e2e8f0" stroke-width="0.8" /><line x1="129.0" y1="346.1" x2="463.0" y2="346.1" stroke="#e2e8f0" stroke-width="0.8" /><text x="146.9" y="380.0" text-anchor="middle" font-size="10" fill="#475569">-2.5</text><text x="121.0" y="349.6" text-anchor="end" font-size="10" fill="#475569">-2.5</text><line x1="176.7" y1="30.0" x2="176.7" y2="364.0" stroke="#e2e8f0" stroke-width="0.8" /><line x1="129.0" y1="316.3" x2="463.0" y2="316.3" stroke="#e2e8f0" stroke-width="0.8" /><line x1="206.5" y1="30.0" x2="206.5" y2="364.0" stroke="#e2e8f0" stroke-width="0.8" /><line x1="129.0" y1="286.5" x2="463.0" y2="286.5" stroke="#e2e8f0" stroke-width="0.8" /><text x="206.5" y="380.0" text-anchor="middle" font-size="10" fill="#475569">-1.5</text><text x="121.0" y="290.0" text-anchor="end" font-size="10" fill="#475569">-1.5</text><line x1="236.4" y1="30.0" x2="236.4" y2="364.0" stroke="#e2e8f0" stroke-width="0.8" /><line x1="129.0" y1="256.6" x2="463.0" y2="256.6" stroke="#e2e8f0" stroke-width="0.8" /><line x1="266.2" y1="30.0" x2="266.2" y2="364.0" stroke="#e2e8f0" stroke-width="0.8" /><line x1="129.0" y1="226.8" x2="463.0" y2="226.8" stroke="#e2e8f0" stroke-width="0.8" /><text x="266.2" y="380.0" text-anchor="middle" font-size="10" fill="#475569">-0.5</text><text x="121.0" y="230.3" text-anchor="end" font-size="10" fill="#475569">-0.5</text><line x1="296.0" y1="30.0" x2="296.0" y2="364.0" stroke="#94a3b8" stroke-width="1.2" /><line x1="129.0" y1="197.0" x2="463.0" y2="197.0" stroke="#94a3b8" stroke-width="1.2" /><text x="296.0" y="380.0" text-anchor="middle" font-size="10" fill="#475569">0.0</text><text x="121.0" y="200.5" text-anchor="end" font-size="10" fill="#475569">0.0</text><line x1="325.8" y1="30.0" x2="325.8" y2="364.0" stroke="#e2e8f0" stroke-width="0.8" /><line x1="129.0" y1="167.2" x2="463.0" y2="167.2" stroke="#e2e8f0" stroke-width="0.8" /><text x="325.8" y="380.0" text-anchor="middle" font-size="10" fill="#475569">0.5</text><text x="121.0" y="170.7" text-anchor="end" font-size="10" fill="#475569">0.5</text><line x1="355.6" y1="30.0" x2="355.6" y2="364.0" stroke="#e2e8f0" stroke-width="0.8" /><line x1="129.0" y1="137.4" x2="463.0" y2="137.4" stroke="#e2e8f0" stroke-width="0.8" /><line x1="385.5" y1="30.0" x2="385.5" y2="364.0" stroke="#e2e8f0" stroke-width="0.8" /><line x1="129.0" y1="107.5" x2="463.0" y2="107.5" stroke="#e2e8f0" stroke-width="0.8" /><text x="385.5" y="380.0" text-anchor="middle" font-size="10" fill="#475569">1.5</text><text x="121.0" y="111.0" text-anchor="end" font-size="10" fill="#475569">1.5</text><line x1="415.3" y1="30.0" x2="415.3" y2="364.0" stroke="#e2e8f0" stroke-width="0.8" /><line x1="129.0" y1="77.7" x2="463.0" y2="77.7" stroke="#e2e8f0" stroke-width="0.8" /><line x1="445.1" y1="30.0" x2="445.1" y2="364.0" stroke="#e2e8f0" stroke-width="0.8" /><line x1="129.0" y1="47.9" x2="463.0" y2="47.9" stroke="#e2e8f0" stroke-width="0.8" /><text x="445.1" y="380.0" text-anchor="middle" font-size="10" fill="#475569">2.5</text><text x="121.0" y="51.4" text-anchor="end" font-size="10" fill="#475569">2.5</text>
+  <circle cx="296.0" cy="197.0" r="149.1" fill="none" stroke="#dc2626" stroke-width="1.8" />
+  <circle cx="296.0" cy="197.0" r="76.9" fill="none" stroke="#059669" stroke-width="1.8" stroke-dasharray="5,4" />
+  <circle cx="282.5" cy="209.5" r="3.6" fill="#2563eb" fill-opacity="0.82" stroke="#ffffff" stroke-width="0.9" /><circle cx="244.5" cy="260.0" r="3.6" fill="#2563eb" fill-opacity="0.82" stroke="#ffffff" stroke-width="0.9" /><circle cx="297.0" cy="159.2" r="3.6" fill="#2563eb" fill-opacity="0.82" stroke="#ffffff" stroke-width="0.9" /><circle cx="313.0" cy="239.5" r="3.6" fill="#2563eb" fill-opacity="0.82" stroke="#ffffff" stroke-width="0.9" /><circle cx="293.8" cy="264.0" r="3.6" fill="#2563eb" fill-opacity="0.82" stroke="#ffffff" stroke-width="0.9" /><circle cx="239.5" cy="118.7" r="3.6" fill="#2563eb" fill-opacity="0.82" stroke="#ffffff" stroke-width="0.9" /><circle cx="341.8" cy="214.5" r="3.6" fill="#2563eb" fill-opacity="0.82" stroke="#ffffff" stroke-width="0.9" /><circle cx="297.1" cy="239.4" r="3.6" fill="#2563eb" fill-opacity="0.82" stroke="#ffffff" stroke-width="0.9" /><circle cx="321.6" cy="196.0" r="3.6" fill="#2563eb" fill-opacity="0.82" stroke="#ffffff" stroke-width="0.9" /><circle cx="299.1" cy="220.2" r="3.6" fill="#2563eb" fill-opacity="0.82" stroke="#ffffff" stroke-width="0.9" /><circle cx="308.8" cy="250.4" r="3.6" fill="#2563eb" fill-opacity="0.82" stroke="#ffffff" stroke-width="0.9" /><circle cx="292.2" cy="206.4" r="3.6" fill="#2563eb" fill-opacity="0.82" stroke="#ffffff" stroke-width="0.9" /><circle cx="245.6" cy="202.8" r="3.6" fill="#2563eb" fill-opacity="0.82" stroke="#ffffff" stroke-width="0.9" /><circle cx="352.7" cy="175.4" r="3.6" fill="#2563eb" fill-opacity="0.82" stroke="#ffffff" stroke-width="0.9" /><circle cx="309.4" cy="231.0" r="3.6" fill="#2563eb" fill-opacity="0.82" stroke="#ffffff" stroke-width="0.9" /><circle cx="261.5" cy="245.4" r="3.6" fill="#2563eb" fill-opacity="0.82" stroke="#ffffff" stroke-width="0.9" /><circle cx="309.2" cy="149.0" r="3.6" fill="#2563eb" fill-opacity="0.82" stroke="#ffffff" stroke-width="0.9" /><circle cx="229.9" cy="212.6" r="3.6" fill="#2563eb" fill-opacity="0.82" stroke="#ffffff" stroke-width="0.9" /><circle cx="335.7" cy="221.4" r="3.6" fill="#2563eb" fill-opacity="0.82" stroke="#ffffff" stroke-width="0.9" /><circle cx="294.9" cy="202.5" r="3.6" fill="#2563eb" fill-opacity="0.82" stroke="#ffffff" stroke-width="0.9" /><circle cx="291.0" cy="167.5" r="3.6" fill="#2563eb" fill-opacity="0.82" stroke="#ffffff" stroke-width="0.9" /><circle cx="266.2" cy="197.5" r="3.6" fill="#2563eb" fill-opacity="0.82" stroke="#ffffff" stroke-width="0.9" /><circle cx="249.5" cy="160.6" r="3.6" fill="#2563eb" fill-opacity="0.82" stroke="#ffffff" stroke-width="0.9" /><circle cx="271.8" cy="185.0" r="3.6" fill="#2563eb" fill-opacity="0.82" stroke="#ffffff" stroke-width="0.9" /><circle cx="299.4" cy="163.6" r="3.6" fill="#2563eb" fill-opacity="0.82" stroke="#ffffff" stroke-width="0.9" /><circle cx="287.7" cy="169.1" r="3.6" fill="#2563eb" fill-opacity="0.82" stroke="#ffffff" stroke-width="0.9" /><circle cx="302.1" cy="177.8" r="3.6" fill="#2563eb" fill-opacity="0.82" stroke="#ffffff" stroke-width="0.9" /><circle cx="286.8" cy="214.9" r="3.6" fill="#2563eb" fill-opacity="0.82" stroke="#ffffff" stroke-width="0.9" /><circle cx="350.8" cy="225.7" r="3.6" fill="#2563eb" fill-opacity="0.82" stroke="#ffffff" stroke-width="0.9" /><circle cx="266.1" cy="164.1" r="3.6" fill="#2563eb" fill-opacity="0.82" stroke="#ffffff" stroke-width="0.9" /><circle cx="272.2" cy="186.8" r="3.6" fill="#2563eb" fill-opacity="0.82" stroke="#ffffff" stroke-width="0.9" /><circle cx="331.6" cy="157.5" r="3.6" fill="#2563eb" fill-opacity="0.82" stroke="#ffffff" stroke-width="0.9" /><circle cx="372.0" cy="195.5" r="3.6" fill="#2563eb" fill-opacity="0.82" stroke="#ffffff" stroke-width="0.9" /><circle cx="315.2" cy="201.8" r="3.6" fill="#2563eb" fill-opacity="0.82" stroke="#ffffff" stroke-width="0.9" /><circle cx="334.5" cy="177.6" r="3.6" fill="#2563eb" fill-opacity="0.82" stroke="#ffffff" stroke-width="0.9" /><circle cx="277.5" cy="93.7" r="3.6" fill="#2563eb" fill-opacity="0.82" stroke="#ffffff" stroke-width="0.9" /><circle cx="351.6" cy="181.4" r="3.6" fill="#2563eb" fill-opacity="0.82" stroke="#ffffff" stroke-width="0.9" /><circle cx="294.1" cy="211.4" r="3.6" fill="#2563eb" fill-opacity="0.82" stroke="#ffffff" stroke-width="0.9" /><circle cx="264.7" cy="239.7" r="3.6" fill="#2563eb" fill-opacity="0.82" stroke="#ffffff" stroke-width="0.9" /><circle cx="345.4" cy="238.8" r="3.6" fill="#2563eb" fill-opacity="0.82" stroke="#ffffff" stroke-width="0.9" /><circle cx="313.2" cy="233.8" r="3.6" fill="#2563eb" fill-opacity="0.82" stroke="#ffffff" stroke-width="0.9" /><circle cx="371.3" cy="265.8" r="3.6" fill="#2563eb" fill-opacity="0.82" stroke="#ffffff" stroke-width="0.9" /><circle cx="278.2" cy="176.0" r="3.6" fill="#2563eb" fill-opacity="0.82" stroke="#ffffff" stroke-width="0.9" /><circle cx="329.9" cy="191.3" r="3.6" fill="#2563eb" fill-opacity="0.82" stroke="#ffffff" stroke-width="0.9" /><circle cx="228.3" cy="238.5" r="3.6" fill="#2563eb" fill-opacity="0.82" stroke="#ffffff" stroke-width="0.9" /><circle cx="292.7" cy="221.1" r="3.6" fill="#2563eb" fill-opacity="0.82" stroke="#ffffff" stroke-width="0.9" /><circle cx="281.4" cy="197.2" r="3.6" fill="#2563eb" fill-opacity="0.82" stroke="#ffffff" stroke-width="0.9" /><circle cx="321.3" cy="185.4" r="3.6" fill="#2563eb" fill-opacity="0.82" stroke="#ffffff" stroke-width="0.9" /><circle cx="347.3" cy="171.9" r="3.6" fill="#2563eb" fill-opacity="0.82" stroke="#ffffff" stroke-width="0.9" /><circle cx="269.5" cy="155.2" r="3.6" fill="#2563eb" fill-opacity="0.82" stroke="#ffffff" stroke-width="0.9" />
+  <line x1="292.7" y1="199.3" x2="304.7" y2="199.3" stroke="#0f172a" stroke-width="2" />
+  <line x1="298.7" y1="193.3" x2="298.7" y2="205.3" stroke="#0f172a" stroke-width="2" />
+  <text x="296.0" y="406" text-anchor="middle" font-size="11" font-weight="600" fill="#0f172a">dx = X_obs - X_ref (meter)</text>
+  <text x="16" y="197.0" text-anchor="middle" font-size="11" font-weight="600" fill="#0f172a" transform="rotate(-90 16 197.0)">dy = Y_obs - Y_ref (meter)</text>
+  <g font-size="10" fill="#334155">
+    <circle cx="72" cy="16" r="3.5" fill="#2563eb" />
+    <text x="80" y="19">50 Titik Residual</text>
+    <line x1="179" y1="16" x2="199" y2="16" stroke="#059669" stroke-width="1.8" stroke-dasharray="4,3" />
+    <text x="204" y="19">CE90 (1.290 m)</text>
+    <line x1="309" y1="16" x2="329" y2="16" stroke="#dc2626" stroke-width="1.8" />
+    <text x="334" y="19">Toleransi 1:5.000 (2.50 m)</text>
+  </g>
+</svg>
+      <div class="figure-caption">Gambar 1. Distribusi Residual Error (dx vs dy) dari 50 Titik Uji terhadap Batas CE90 (1.290 m) dan Toleransi Skala 1:5.000 (2,50 m).</div>
+    </div>
+
+    <div class="page-break"></div>
+    <h3>3.2 Tabel Lengkap 50 Titik Uji Koordinat (WGS 84 / UTM Zone 47N)</h3>
+    <table class="report-table compact">
+      <thead>
+        <tr>
+          <th class="center">No</th>
+          <th>ID</th>
+          <th>Nama Sekolah</th>
+          <th class="center">Jenjang</th>
+          <th>Kecamatan</th>
+          <th class="num">X Obs (m)</th>
+          <th class="num">Y Obs (m)</th>
+          <th class="num">X Ref (m)</th>
+          <th class="num">Y Ref (m)</th>
+          <th class="num">dx (m)</th>
+          <th class="num">dy (m)</th>
+          <th class="num">Err 2D</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="num">1</td>
+          <td class="mono">EDU-MDN-003</td>
+          <td>SD Negeri 060812 Medan Area</td>
+          <td class="center">SD</td>
+          <td>Medan Area</td>
+          <td class="num">467061.542</td>
+          <td class="num">395301.283</td>
+          <td class="num">467061.768</td>
+          <td class="num">395301.492</td>
+          <td class="num">-0.226</td>
+          <td class="num">-0.209</td>
+          <td class="num"><strong>0.308</strong></td>
+        </tr>
+<tr>
+          <td class="num">2</td>
+          <td class="mono">EDU-MDN-004</td>
+          <td>SD Negeri 060819 Medan Area</td>
+          <td class="center">SD</td>
+          <td>Medan Area</td>
+          <td class="num">467671.818</td>
+          <td class="num">394584.816</td>
+          <td class="num">467672.681</td>
+          <td class="num">394585.873</td>
+          <td class="num">-0.863</td>
+          <td class="num">-1.057</td>
+          <td class="num"><strong>1.365</strong></td>
+        </tr>
+<tr>
+          <td class="num">3</td>
+          <td class="mono">EDU-MDN-007</td>
+          <td>SD Negeri 060841 Medan Petisah</td>
+          <td class="center">SD</td>
+          <td>Medan Petisah</td>
+          <td class="num">462064.662</td>
+          <td class="num">397081.549</td>
+          <td class="num">462064.646</td>
+          <td class="num">397080.916</td>
+          <td class="num">+0.016</td>
+          <td class="num">+0.633</td>
+          <td class="num"><strong>0.633</strong></td>
+        </tr>
+<tr>
+          <td class="num">4</td>
+          <td class="mono">EDU-MDN-009</td>
+          <td>SD Negeri 060855 Medan Timur</td>
+          <td class="center">SD</td>
+          <td>Medan Timur</td>
+          <td class="num">465229.699</td>
+          <td class="num">399844.924</td>
+          <td class="num">465229.414</td>
+          <td class="num">399845.636</td>
+          <td class="num">+0.285</td>
+          <td class="num">-0.712</td>
+          <td class="num"><strong>0.767</strong></td>
+        </tr>
+<tr>
+          <td class="num">5</td>
+          <td class="mono">EDU-MDN-010</td>
+          <td>SD Negeri 060862 Medan Perjuangan</td>
+          <td class="center">SD</td>
+          <td>Medan Perjuangan</td>
+          <td class="num">466399.820</td>
+          <td class="num">398602.103</td>
+          <td class="num">466399.857</td>
+          <td class="num">398603.226</td>
+          <td class="num">-0.037</td>
+          <td class="num">-1.123</td>
+          <td class="num"><strong>1.124</strong></td>
+        </tr>
+<tr>
+          <td class="num">6</td>
+          <td class="mono">EDU-MDN-014</td>
+          <td>SD Negeri 060891 Medan Johor</td>
+          <td class="center">SD</td>
+          <td>Medan Johor</td>
+          <td class="num">463558.042</td>
+          <td class="num">389785.617</td>
+          <td class="num">463558.989</td>
+          <td class="num">389784.305</td>
+          <td class="num">-0.947</td>
+          <td class="num">+1.312</td>
+          <td class="num"><strong>1.618</strong></td>
+        </tr>
+<tr>
+          <td class="num">7</td>
+          <td class="mono">EDU-MDN-015</td>
+          <td>SD Negeri 060898 Medan Maimun</td>
+          <td class="center">SD</td>
+          <td>Medan Maimun</td>
+          <td class="num">464921.256</td>
+          <td class="num">394262.958</td>
+          <td class="num">464920.488</td>
+          <td class="num">394263.252</td>
+          <td class="num">+0.768</td>
+          <td class="num">-0.294</td>
+          <td class="num"><strong>0.822</strong></td>
+        </tr>
+<tr>
+          <td class="num">8</td>
+          <td class="mono">EDU-MDN-016</td>
+          <td>SD Negeri 060905 Medan Polonia</td>
+          <td class="center">SD</td>
+          <td>Medan Polonia</td>
+          <td class="num">464042.459</td>
+          <td class="num">393433.137</td>
+          <td class="num">464042.441</td>
+          <td class="num">393433.848</td>
+          <td class="num">+0.018</td>
+          <td class="num">-0.711</td>
+          <td class="num"><strong>0.711</strong></td>
+        </tr>
+<tr>
+          <td class="num">9</td>
+          <td class="mono">EDU-MDN-019</td>
+          <td>SD Negeri 060926 Medan Helvetia</td>
+          <td class="center">SD</td>
+          <td>Medan Helvetia</td>
+          <td class="num">459554.415</td>
+          <td class="num">399128.552</td>
+          <td class="num">459553.986</td>
+          <td class="num">399128.536</td>
+          <td class="num">+0.429</td>
+          <td class="num">+0.016</td>
+          <td class="num"><strong>0.429</strong></td>
+        </tr>
+<tr>
+          <td class="num">10</td>
+          <td class="mono">EDU-MDN-021</td>
+          <td>SD Negeri 060940 Medan Deli</td>
+          <td class="center">SD</td>
+          <td>Medan Deli</td>
+          <td class="num">463256.094</td>
+          <td class="num">405540.458</td>
+          <td class="num">463256.042</td>
+          <td class="num">405540.847</td>
+          <td class="num">+0.052</td>
+          <td class="num">-0.389</td>
+          <td class="num"><strong>0.392</strong></td>
+        </tr>
+<tr>
+          <td class="num">11</td>
+          <td class="mono">EDU-MDN-023</td>
+          <td>SD Negeri 060954 Medan Labuhan</td>
+          <td class="center">SD</td>
+          <td>Medan Labuhan</td>
+          <td class="num">464789.426</td>
+          <td class="num">411009.242</td>
+          <td class="num">464789.212</td>
+          <td class="num">411010.138</td>
+          <td class="num">+0.214</td>
+          <td class="num">-0.896</td>
+          <td class="num"><strong>0.921</strong></td>
+        </tr>
+<tr>
+          <td class="num">12</td>
+          <td class="mono">EDU-MDN-024</td>
+          <td>SD Negeri 060961 Medan Belawan</td>
+          <td class="center">SD</td>
+          <td>Medan Belawan</td>
+          <td class="num">465261.212</td>
+          <td class="num">416812.237</td>
+          <td class="num">465261.276</td>
+          <td class="num">416812.395</td>
+          <td class="num">-0.064</td>
+          <td class="num">-0.158</td>
+          <td class="num"><strong>0.170</strong></td>
+        </tr>
+<tr>
+          <td class="num">13</td>
+          <td class="mono">EDU-MDN-027</td>
+          <td>SD Negeri 064988 Medan Denai</td>
+          <td class="center">SD</td>
+          <td>Medan Denai</td>
+          <td class="num">469952.231</td>
+          <td class="num">393762.841</td>
+          <td class="num">469953.076</td>
+          <td class="num">393762.939</td>
+          <td class="num">-0.845</td>
+          <td class="num">-0.098</td>
+          <td class="num"><strong>0.851</strong></td>
+        </tr>
+<tr>
+          <td class="num">14</td>
+          <td class="mono">EDU-MDN-028</td>
+          <td>SD Negeri 066656 Medan Tembung</td>
+          <td class="center">SD</td>
+          <td>Medan Tembung</td>
+          <td class="num">467696.097</td>
+          <td class="num">399337.849</td>
+          <td class="num">467695.146</td>
+          <td class="num">399337.487</td>
+          <td class="num">+0.951</td>
+          <td class="num">+0.362</td>
+          <td class="num"><strong>1.018</strong></td>
+        </tr>
+<tr>
+          <td class="num">15</td>
+          <td class="mono">EDU-MDN-038</td>
+          <td>SD Swasta Budi Murni 1 Medan</td>
+          <td class="center">SD</td>
+          <td>Medan Barat</td>
+          <td class="num">464599.251</td>
+          <td class="num">397677.529</td>
+          <td class="num">464599.026</td>
+          <td class="num">397678.099</td>
+          <td class="num">+0.225</td>
+          <td class="num">-0.570</td>
+          <td class="num"><strong>0.613</strong></td>
+        </tr>
+<tr>
+          <td class="num">16</td>
+          <td class="mono">EDU-MDN-042</td>
+          <td>SD Swasta An-Nizam Medan</td>
+          <td class="center">SD</td>
+          <td>Medan Denai</td>
+          <td class="num">468561.072</td>
+          <td class="num">395244.437</td>
+          <td class="num">468561.651</td>
+          <td class="num">395245.248</td>
+          <td class="num">-0.579</td>
+          <td class="num">-0.811</td>
+          <td class="num"><strong>0.996</strong></td>
+        </tr>
+<tr>
+          <td class="num">17</td>
+          <td class="mono">EDU-MDN-043</td>
+          <td>SD Swasta Islam Terpadu Khairul Imam</td>
+          <td class="center">SD</td>
+          <td>Medan Johor</td>
+          <td class="num">464338.172</td>
+          <td class="num">391048.771</td>
+          <td class="num">464337.950</td>
+          <td class="num">391047.966</td>
+          <td class="num">+0.222</td>
+          <td class="num">+0.805</td>
+          <td class="num"><strong>0.835</strong></td>
+        </tr>
+<tr>
+          <td class="num">18</td>
+          <td class="mono">EDU-MDN-044</td>
+          <td>SD Swasta Hang Tuah Belawan</td>
+          <td class="center">SD</td>
+          <td>Medan Belawan</td>
+          <td class="num">464935.692</td>
+          <td class="num">416314.940</td>
+          <td class="num">464936.800</td>
+          <td class="num">416315.201</td>
+          <td class="num">-1.108</td>
+          <td class="num">-0.261</td>
+          <td class="num"><strong>1.138</strong></td>
+        </tr>
+<tr>
+          <td class="num">19</td>
+          <td class="mono">EDU-MDN-049</td>
+          <td>SMP Negeri 5 Medan</td>
+          <td class="center">SMP</td>
+          <td>Medan Belawan</td>
+          <td class="num">465514.475</td>
+          <td class="num">417087.382</td>
+          <td class="num">465513.810</td>
+          <td class="num">417087.791</td>
+          <td class="num">+0.665</td>
+          <td class="num">-0.409</td>
+          <td class="num"><strong>0.781</strong></td>
+        </tr>
+<tr>
+          <td class="num">20</td>
+          <td class="mono">EDU-MDN-050</td>
+          <td>SMP Negeri 6 Medan</td>
+          <td class="center">SMP</td>
+          <td>Medan Kota</td>
+          <td class="num">466105.215</td>
+          <td class="num">394364.252</td>
+          <td class="num">466105.234</td>
+          <td class="num">394364.345</td>
+          <td class="num">-0.019</td>
+          <td class="num">-0.093</td>
+          <td class="num"><strong>0.095</strong></td>
+        </tr>
+<tr>
+          <td class="num">21</td>
+          <td class="mono">EDU-MDN-051</td>
+          <td>SMP Negeri 7 Medan</td>
+          <td class="center">SMP</td>
+          <td>Medan Petisah</td>
+          <td class="num">463560.795</td>
+          <td class="num">397524.252</td>
+          <td class="num">463560.879</td>
+          <td class="num">397523.757</td>
+          <td class="num">-0.084</td>
+          <td class="num">+0.495</td>
+          <td class="num"><strong>0.502</strong></td>
+        </tr>
+<tr>
+          <td class="num">22</td>
+          <td class="mono">EDU-MDN-053</td>
+          <td>SMP Negeri 9 Medan</td>
+          <td class="center">SMP</td>
+          <td>Medan Kota</td>
+          <td class="num">465617.065</td>
+          <td class="num">395920.762</td>
+          <td class="num">465617.564</td>
+          <td class="num">395920.771</td>
+          <td class="num">-0.499</td>
+          <td class="num">-0.009</td>
+          <td class="num"><strong>0.499</strong></td>
+        </tr>
+<tr>
+          <td class="num">23</td>
+          <td class="mono">EDU-MDN-055</td>
+          <td>SMP Negeri 11 Medan</td>
+          <td class="center">SMP</td>
+          <td>Medan Timur</td>
+          <td class="num">464675.790</td>
+          <td class="num">400592.341</td>
+          <td class="num">464676.569</td>
+          <td class="num">400591.730</td>
+          <td class="num">-0.779</td>
+          <td class="num">+0.611</td>
+          <td class="num"><strong>0.990</strong></td>
+        </tr>
+<tr>
+          <td class="num">24</td>
+          <td class="mono">EDU-MDN-058</td>
+          <td>SMP Negeri 14 Medan</td>
+          <td class="center">SMP</td>
+          <td>Medan Denai</td>
+          <td class="num">468727.338</td>
+          <td class="num">394181.032</td>
+          <td class="num">468727.743</td>
+          <td class="num">394180.830</td>
+          <td class="num">-0.405</td>
+          <td class="num">+0.202</td>
+          <td class="num"><strong>0.453</strong></td>
+        </tr>
+<tr>
+          <td class="num">25</td>
+          <td class="mono">EDU-MDN-059</td>
+          <td>SMP Negeri 15 Medan</td>
+          <td class="center">SMP</td>
+          <td>Medan Area</td>
+          <td class="num">467338.360</td>
+          <td class="num">395469.209</td>
+          <td class="num">467338.303</td>
+          <td class="num">395468.649</td>
+          <td class="num">+0.057</td>
+          <td class="num">+0.560</td>
+          <td class="num"><strong>0.563</strong></td>
+        </tr>
+<tr>
+          <td class="num">26</td>
+          <td class="mono">EDU-MDN-060</td>
+          <td>SMP Negeri 16 Medan</td>
+          <td class="center">SMP</td>
+          <td>Medan Barat</td>
+          <td class="num">462516.445</td>
+          <td class="num">399459.019</td>
+          <td class="num">462516.584</td>
+          <td class="num">399458.551</td>
+          <td class="num">-0.139</td>
+          <td class="num">+0.468</td>
+          <td class="num"><strong>0.488</strong></td>
+        </tr>
+<tr>
+          <td class="num">27</td>
+          <td class="mono">EDU-MDN-061</td>
+          <td>SMP Negeri 17 Medan</td>
+          <td class="center">SMP</td>
+          <td>Medan Tembung</td>
+          <td class="num">468116.813</td>
+          <td class="num">398738.611</td>
+          <td class="num">468116.710</td>
+          <td class="num">398738.289</td>
+          <td class="num">+0.103</td>
+          <td class="num">+0.322</td>
+          <td class="num"><strong>0.338</strong></td>
+        </tr>
+<tr>
+          <td class="num">28</td>
+          <td class="mono">EDU-MDN-063</td>
+          <td>SMP Negeri 19 Medan</td>
+          <td class="center">SMP</td>
+          <td>Medan Deli</td>
+          <td class="num">463491.734</td>
+          <td class="num">406119.582</td>
+          <td class="num">463491.888</td>
+          <td class="num">406119.882</td>
+          <td class="num">-0.154</td>
+          <td class="num">-0.300</td>
+          <td class="num"><strong>0.337</strong></td>
+        </tr>
+<tr>
+          <td class="num">29</td>
+          <td class="mono">EDU-MDN-070</td>
+          <td>SMP Negeri 38 Medan</td>
+          <td class="center">SMP</td>
+          <td>Medan Marelan</td>
+          <td class="num">460568.848</td>
+          <td class="num">408766.950</td>
+          <td class="num">460567.929</td>
+          <td class="num">408767.431</td>
+          <td class="num">+0.919</td>
+          <td class="num">-0.481</td>
+          <td class="num"><strong>1.037</strong></td>
+        </tr>
+<tr>
+          <td class="num">30</td>
+          <td class="mono">EDU-MDN-074</td>
+          <td>SMP Swasta Harapan 1 Medan</td>
+          <td class="center">SMP</td>
+          <td>Medan Maimun</td>
+          <td class="num">464174.280</td>
+          <td class="num">395618.390</td>
+          <td class="num">464174.781</td>
+          <td class="num">395617.839</td>
+          <td class="num">-0.501</td>
+          <td class="num">+0.551</td>
+          <td class="num"><strong>0.745</strong></td>
+        </tr>
+<tr>
+          <td class="num">31</td>
+          <td class="mono">EDU-MDN-075</td>
+          <td>SMP Swasta Methodist 1 Medan</td>
+          <td class="center">SMP</td>
+          <td>Medan Baru</td>
+          <td class="num">463481.228</td>
+          <td class="num">395534.628</td>
+          <td class="num">463481.627</td>
+          <td class="num">395534.457</td>
+          <td class="num">-0.399</td>
+          <td class="num">+0.171</td>
+          <td class="num"><strong>0.434</strong></td>
+        </tr>
+<tr>
+          <td class="num">32</td>
+          <td class="mono">EDU-MDN-076</td>
+          <td>SMP Swasta Al-Azhar Medan</td>
+          <td class="center">SMP</td>
+          <td>Medan Johor</td>
+          <td class="num">462512.673</td>
+          <td class="num">389170.304</td>
+          <td class="num">462512.076</td>
+          <td class="num">389169.642</td>
+          <td class="num">+0.597</td>
+          <td class="num">+0.662</td>
+          <td class="num"><strong>0.891</strong></td>
+        </tr>
+<tr>
+          <td class="num">33</td>
+          <td class="mono">EDU-MDN-078</td>
+          <td>SMP Swasta Ahmad Yani Binjai-Medan</td>
+          <td class="center">SMP</td>
+          <td>Medan Helvetia</td>
+          <td class="num">458343.669</td>
+          <td class="num">398605.099</td>
+          <td class="num">458342.394</td>
+          <td class="num">398605.074</td>
+          <td class="num">+1.275</td>
+          <td class="num">+0.025</td>
+          <td class="num"><strong>1.275</strong></td>
+        </tr>
+<tr>
+          <td class="num">34</td>
+          <td class="mono">EDU-MDN-081</td>
+          <td>SMP Swasta Budi Agung Medan</td>
+          <td class="center">SMP</td>
+          <td>Medan Marelan</td>
+          <td class="num">461597.750</td>
+          <td class="num">407473.265</td>
+          <td class="num">461597.428</td>
+          <td class="num">407473.346</td>
+          <td class="num">+0.322</td>
+          <td class="num">-0.081</td>
+          <td class="num"><strong>0.332</strong></td>
+        </tr>
+<tr>
+          <td class="num">35</td>
+          <td class="mono">EDU-MDN-090</td>
+          <td>SMA Negeri 8 Medan</td>
+          <td class="center">SMA/SMK</td>
+          <td>Medan Perjuangan</td>
+          <td class="num">466622.126</td>
+          <td class="num">399181.238</td>
+          <td class="num">466621.481</td>
+          <td class="num">399180.912</td>
+          <td class="num">+0.645</td>
+          <td class="num">+0.326</td>
+          <td class="num"><strong>0.723</strong></td>
+        </tr>
+<tr>
+          <td class="num">36</td>
+          <td class="mono">EDU-MDN-091</td>
+          <td>SMA Negeri 9 Medan</td>
+          <td class="center">SMA/SMK</td>
+          <td>Medan Labuhan</td>
+          <td class="num">464402.139</td>
+          <td class="num">411715.710</td>
+          <td class="num">464402.450</td>
+          <td class="num">411713.978</td>
+          <td class="num">-0.311</td>
+          <td class="num">+1.732</td>
+          <td class="num"><strong>1.760</strong></td>
+        </tr>
+<tr>
+          <td class="num">37</td>
+          <td class="mono">EDU-MDN-092</td>
+          <td>SMA Negeri 10 Medan</td>
+          <td class="center">SMA/SMK</td>
+          <td>Medan Kota</td>
+          <td class="num">465886.839</td>
+          <td class="num">395611.170</td>
+          <td class="num">465885.906</td>
+          <td class="num">395610.908</td>
+          <td class="num">+0.933</td>
+          <td class="num">+0.262</td>
+          <td class="num"><strong>0.969</strong></td>
+        </tr>
+<tr>
+          <td class="num">38</td>
+          <td class="mono">EDU-MDN-093</td>
+          <td>SMA Negeri 11 Medan</td>
+          <td class="center">SMA/SMK</td>
+          <td>Medan Tembung</td>
+          <td class="num">468728.492</td>
+          <td class="num">397938.141</td>
+          <td class="num">468728.524</td>
+          <td class="num">397938.382</td>
+          <td class="num">-0.032</td>
+          <td class="num">-0.241</td>
+          <td class="num"><strong>0.243</strong></td>
+        </tr>
+<tr>
+          <td class="num">39</td>
+          <td class="mono">EDU-MDN-096</td>
+          <td>SMA Negeri 14 Medan</td>
+          <td class="center">SMA/SMK</td>
+          <td>Medan Denai</td>
+          <td class="num">469107.228</td>
+          <td class="num">394371.038</td>
+          <td class="num">469107.752</td>
+          <td class="num">394371.754</td>
+          <td class="num">-0.524</td>
+          <td class="num">-0.716</td>
+          <td class="num"><strong>0.887</strong></td>
+        </tr>
+<tr>
+          <td class="num">40</td>
+          <td class="mono">EDU-MDN-097</td>
+          <td>SMA Negeri 15 Medan</td>
+          <td class="center">SMA/SMK</td>
+          <td>Medan Sunggal</td>
+          <td class="num">458816.600</td>
+          <td class="num">395425.869</td>
+          <td class="num">458815.772</td>
+          <td class="num">395426.570</td>
+          <td class="num">+0.828</td>
+          <td class="num">-0.701</td>
+          <td class="num"><strong>1.085</strong></td>
+        </tr>
+<tr>
+          <td class="num">41</td>
+          <td class="mono">EDU-MDN-098</td>
+          <td>SMA Negeri 16 Medan</td>
+          <td class="center">SMA/SMK</td>
+          <td>Medan Marelan</td>
+          <td class="num">461276.360</td>
+          <td class="num">409131.441</td>
+          <td class="num">461276.072</td>
+          <td class="num">409132.058</td>
+          <td class="num">+0.288</td>
+          <td class="num">-0.617</td>
+          <td class="num"><strong>0.681</strong></td>
+        </tr>
+<tr>
+          <td class="num">42</td>
+          <td class="mono">EDU-MDN-099</td>
+          <td>SMA Negeri 17 Medan</td>
+          <td class="center">SMA/SMK</td>
+          <td>Medan Tuntungan</td>
+          <td class="num">457559.431</td>
+          <td class="num">387467.738</td>
+          <td class="num">457558.168</td>
+          <td class="num">387468.892</td>
+          <td class="num">+1.263</td>
+          <td class="num">-1.154</td>
+          <td class="num"><strong>1.711</strong></td>
+        </tr>
+<tr>
+          <td class="num">43</td>
+          <td class="mono">EDU-MDN-102</td>
+          <td>SMA Negeri 20 Medan</td>
+          <td class="center">SMA/SMK</td>
+          <td>Medan Belawan</td>
+          <td class="num">465958.731</td>
+          <td class="num">417393.411</td>
+          <td class="num">465959.030</td>
+          <td class="num">417393.059</td>
+          <td class="num">-0.299</td>
+          <td class="num">+0.352</td>
+          <td class="num"><strong>0.462</strong></td>
+        </tr>
+<tr>
+          <td class="num">44</td>
+          <td class="mono">EDU-MDN-104</td>
+          <td>SMK Negeri 1 Medan</td>
+          <td class="center">SMA/SMK</td>
+          <td>Medan Baru</td>
+          <td class="num">464173.393</td>
+          <td class="num">396252.868</td>
+          <td class="num">464172.824</td>
+          <td class="num">396252.773</td>
+          <td class="num">+0.569</td>
+          <td class="num">+0.095</td>
+          <td class="num"><strong>0.577</strong></td>
+        </tr>
+<tr>
+          <td class="num">45</td>
+          <td class="mono">EDU-MDN-107</td>
+          <td>SMK Negeri 4 Medan</td>
+          <td class="center">SMA/SMK</td>
+          <td>Medan Timur</td>
+          <td class="num">465476.826</td>
+          <td class="num">398297.334</td>
+          <td class="num">465477.961</td>
+          <td class="num">398298.030</td>
+          <td class="num">-1.135</td>
+          <td class="num">-0.696</td>
+          <td class="num"><strong>1.331</strong></td>
+        </tr>
+<tr>
+          <td class="num">46</td>
+          <td class="mono">EDU-MDN-108</td>
+          <td>SMK Negeri 7 Medan</td>
+          <td class="center">SMA/SMK</td>
+          <td>Medan Amplas</td>
+          <td class="num">465993.430</td>
+          <td class="num">392184.521</td>
+          <td class="num">465993.486</td>
+          <td class="num">392184.925</td>
+          <td class="num">-0.056</td>
+          <td class="num">-0.404</td>
+          <td class="num"><strong>0.408</strong></td>
+        </tr>
+<tr>
+          <td class="num">47</td>
+          <td class="mono">EDU-MDN-115</td>
+          <td>SMA Swasta Methodist 2 Medan</td>
+          <td class="center">SMA/SMK</td>
+          <td>Medan Kota</td>
+          <td class="num">465773.828</td>
+          <td class="num">396418.121</td>
+          <td class="num">465774.072</td>
+          <td class="num">396418.125</td>
+          <td class="num">-0.244</td>
+          <td class="num">-0.004</td>
+          <td class="num"><strong>0.244</strong></td>
+        </tr>
+<tr>
+          <td class="num">48</td>
+          <td class="mono">EDU-MDN-117</td>
+          <td>SMA Swasta Al-Azhar Medan</td>
+          <td class="center">SMA/SMK</td>
+          <td>Medan Johor</td>
+          <td class="num">462583.731</td>
+          <td class="num">389098.429</td>
+          <td class="num">462583.307</td>
+          <td class="num">389098.235</td>
+          <td class="num">+0.424</td>
+          <td class="num">+0.194</td>
+          <td class="num"><strong>0.466</strong></td>
+        </tr>
+<tr>
+          <td class="num">49</td>
+          <td class="mono">EDU-MDN-119</td>
+          <td>SMK Swasta Telkom 1 Medan</td>
+          <td class="center">SMA/SMK</td>
+          <td>Medan Tuntungan</td>
+          <td class="num">457958.801</td>
+          <td class="num">389015.089</td>
+          <td class="num">457957.941</td>
+          <td class="num">389014.668</td>
+          <td class="num">+0.860</td>
+          <td class="num">+0.421</td>
+          <td class="num"><strong>0.958</strong></td>
+        </tr>
+<tr>
+          <td class="num">50</td>
+          <td class="mono">EDU-MDN-120</td>
+          <td>SMK Swasta Tritech Informatika Medan</td>
+          <td class="center">SMA/SMK</td>
+          <td>Medan Denai</td>
+          <td class="num">467396.318</td>
+          <td class="num">399567.860</td>
+          <td class="num">467396.763</td>
+          <td class="num">399567.159</td>
+          <td class="num">-0.445</td>
+          <td class="num">+0.701</td>
+          <td class="num"><strong>0.830</strong></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- BAB 4 -->
+    <div class="page-break"></div>
+    <h2>BAB 4. HASIL UJI AKURASI KLASIFIKASI, KELENGKAPAN, &amp; TOPOLOGI</h2>
+    <h3>4.1 Matriks Konfusi 3x3 (N = 100 Sampel Uji)</h3>
+    <table class="report-table">
+      <thead>
+        <tr>
+          <th>Prediksi (Peta) \ Referensi</th>
+          <th class="num">SD</th>
+          <th class="num">SMP</th>
+          <th class="num">SMA/SMK</th>
+          <th class="num">Total Baris</th>
+          <th class="num">User's Acc (UA)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th>SD</th>
+          <td class="num diag">32</td>
+          <td class="num ">2</td>
+          <td class="num ">1</td>
+          <td class="num"><strong>35</strong></td>
+          <td class="num"><strong>91.43%</strong></td>
+        </tr>
+<tr>
+          <th>SMP</th>
+          <td class="num ">3</td>
+          <td class="num diag">29</td>
+          <td class="num ">2</td>
+          <td class="num"><strong>34</strong></td>
+          <td class="num"><strong>85.29%</strong></td>
+        </tr>
+<tr>
+          <th>SMA/SMK</th>
+          <td class="num ">1</td>
+          <td class="num ">2</td>
+          <td class="num diag">28</td>
+          <td class="num"><strong>31</strong></td>
+          <td class="num"><strong>90.32%</strong></td>
+        </tr>
+      </tbody>
+      <tfoot>
+        <tr>
+          <th>Total Kolom</th>
+          <td class="num"><strong>36</strong></td>
+          <td class="num"><strong>33</strong></td>
+          <td class="num"><strong>31</strong></td>
+          <td class="num"><strong>100</strong></td>
+          <td class="num">&mdash;</td>
+        </tr>
+        <tr>
+          <th>Producer's Accuracy (PA)</th>
+          <td class="num"><strong>88.89%</strong></td>
+          <td class="num"><strong>87.88%</strong></td>
+          <td class="num"><strong>90.32%</strong></td>
+          <td class="num" colspan="2"><strong>OA (Po) = 89.00%</strong></td>
+        </tr>
+      </tfoot>
+    </table>
+
+    <div class="formula-box">
+      Observed Agreement (Po) = (32 + 29 + 28) / 100 = 0,8900 (89,00%)  [Ambang &ge; 85% : LULUS]<br/>
+      Expected Agreement (Pe) = ((35*36) + (34*33) + (31*31)) / 10.000 = 0.3343<br/>
+      Cohen's Kappa           = (0,8900 - 0.3343) / (1 - 0.3343) = 0.8348  [Landis &amp; Koch: Almost Perfect : LULUS]
+    </div>
+
+    <h3>4.2 Rincian Producer's Accuracy, User's Accuracy, Omission &amp; Commission Error</h3>
+    <table class="report-table">
+      <thead>
+        <tr>
+          <th>Kelas</th>
+          <th class="num">Benar</th>
+          <th class="num">Ref</th>
+          <th class="num">Pred</th>
+          <th class="num">PA (%)</th>
+          <th class="num">Omission (%)</th>
+          <th class="num">UA (%)</th>
+          <th class="num">Commission (%)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>SD</strong></td>
+          <td class="num">32</td>
+          <td class="num">36</td>
+          <td class="num">35</td>
+          <td class="num">88.89%</td>
+          <td class="num">11.11%</td>
+          <td class="num">91.43%</td>
+          <td class="num">8.57%</td>
+        </tr>
+<tr>
+          <td><strong>SMP</strong></td>
+          <td class="num">29</td>
+          <td class="num">33</td>
+          <td class="num">34</td>
+          <td class="num">87.88%</td>
+          <td class="num">12.12%</td>
+          <td class="num">85.29%</td>
+          <td class="num">14.71%</td>
+        </tr>
+<tr>
+          <td><strong>SMA/SMK</strong></td>
+          <td class="num">28</td>
+          <td class="num">31</td>
+          <td class="num">31</td>
+          <td class="num">90.32%</td>
+          <td class="num">9.68%</td>
+          <td class="num">90.32%</td>
+          <td class="num">9.68%</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>4.3 Uji Kelengkapan, Topologi, &amp; Skor Berbobot 7 Dimensi Kualitas Data</h3>
+    <p>
+      Hasil pemeriksaan kelengkapan menunjukkan <strong>Completeness Ratio sebesar 98.5%</strong>
+      (197 dari 200 objek referensi terverifikasi), melampaui ambang minimal 95,0%.
+      Seluruh 120 fitur pada <code>data/sekolah_medan.geojson</code> memiliki kelengkapan atribut 100% tanpa nilai kosong,
+      <strong>0 duplikasi ID maupun koordinat</strong>, serta <strong>0 error topologi</strong> dan berada sepenuhnya di dalam
+      batas wilayah administratif Kota Medan.
+    </p>
+    <table class="report-table">
+      <thead>
+        <tr>
+          <th class="center">No</th>
+          <th>Dimensi Kualitas Data</th>
+          <th class="num">Bobot</th>
+          <th class="num">Skor</th>
+          <th class="num">Kontribusi</th>
+          <th>Ringkasan Evaluasi</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="center">1</td>
+          <td><strong>Akurasi</strong> (<em>Accuracy</em>)</td>
+          <td class="num">25%</td>
+          <td class="num">92.0</td>
+          <td class="num"><strong>23.00</strong></td>
+          <td>RMSE_2D 0.85 m, CE90 1.29 m (&lt;= 2,5 m), OA 89.00%, Kappa 0.8348.</td>
+        </tr>
+<tr>
+          <td class="center">2</td>
+          <td><strong>Kelengkapan</strong> (<em>Completeness</em>)</td>
+          <td class="num">20%</td>
+          <td class="num">98.5</td>
+          <td class="num"><strong>19.70</strong></td>
+          <td>Rasio kelengkapan objek 98,5% (ambang &gt;= 95%) dan 100% atribut terisi lengkap pada GeoJSON.</td>
+        </tr>
+<tr>
+          <td class="center">3</td>
+          <td><strong>Konsistensi</strong> (<em>Consistency</em>)</td>
+          <td class="num">15%</td>
+          <td class="num">96.0</td>
+          <td class="num"><strong>14.40</strong></td>
+          <td>Standarisasi penuh skema 9 atribut, enum jenjang/status baku, dan CRS WGS 84 / UTM 47N.</td>
+        </tr>
+<tr>
+          <td class="center">4</td>
+          <td><strong>Validitas</strong> (<em>Validity</em>)</td>
+          <td class="num">15%</td>
+          <td class="num">95.0</td>
+          <td class="num"><strong>14.25</strong></td>
+          <td>Seluruh 120 geometri Point valid berada dalam batas administratif Kota Medan (0 error).</td>
+        </tr>
+<tr>
+          <td class="center">5</td>
+          <td><strong>Presisi</strong> (<em>Precision</em>)</td>
+          <td class="num">10%</td>
+          <td class="num">94.0</td>
+          <td class="num"><strong>9.40</strong></td>
+          <td>Koordinat geografis disimpan hingga 6 angka desimal (~0,11 m) dan proyeksi metrik milimeter.</td>
+        </tr>
+<tr>
+          <td class="center">6</td>
+          <td><strong>Ketepatan Waktu</strong> (<em>Timeliness</em>)</td>
+          <td class="num">10%</td>
+          <td class="num">88.0</td>
+          <td class="num"><strong>8.80</strong></td>
+          <td>Data bersumber dari OpenStreetMap 2026 dengan siklus pembaruan terbuka oleh komunitas.</td>
+        </tr>
+<tr>
+          <td class="center">7</td>
+          <td><strong>Keunikan</strong> (<em>Uniqueness</em>)</td>
+          <td class="num">5%</td>
+          <td class="num">100.0</td>
+          <td class="num"><strong>5.00</strong></td>
+          <td>0 fitur duplikat dan 0 duplikasi koordinat maupun pengenal unik EDU-MDN-001 s.d. EDU-MDN-120.</td>
+        </tr>
+      </tbody>
+      <tfoot>
+        <tr>
+          <th colspan="2">Total Skor Audit Berbobot Keseluruhan</th>
+          <th class="num">100%</th>
+          <th class="num">&mdash;</th>
+          <th class="num">94.55</th>
+          <th>Status: LAYAK OPERASIONAL PENUH</th>
+        </tr>
+      </tfoot>
+    </table>
+
+    <!-- BAB 5 -->
+    <h2>BAB 5. KETERBATASAN DATA (LIMITATIONS) DAN REKOMENDASI PERBAIKAN</h2>
+    <h3>5.1 Keterbatasan Data (Limitations)</h3>
+    <ol>
+      <li><strong>Cakupan Populasi:</strong> Dataset mencakup 120 fasilitas pendidikan representatif pada 21 kecamatan Kota Medan (jenjang SD, SMP, dan SMA/SMK) dan belum mencakup jenjang PAUD/TK maupun seluruh lembaga pendidikan non-formal.</li>
+      <li><strong>Kompleks Sekolah Terpadu:</strong> Beberapa yayasan swasta menyelenggarakan jenjang SD, SMP, dan SMA dalam satu kompleks lahan yang rapat, sehingga berpotensi menimbulkan tumpang tindih label kelas pada verifikasi cepat.</li>
+      <li><strong>Ketepatan Waktu Sumber Terbuka:</strong> Pembaruan nama atau lokasi sekolah pada OpenStreetMap bergantung pada pemutakhiran komunitas sehingga dapat terjadi jeda waktu terhadap perubahan terbaru di lapangan.</li>
+      <li><strong>Representasi Geometri Titik:</strong> Penggunaan geometri titik (<em>Point</em>) belum memodelkan luas tapak bangunan (<em>building footprint</em>) ataupun rute tempuh berbasis jaringan jalan aktual.</li>
+    </ol>
+
+    <h3>5.2 Rekomendasi Perbaikan</h3>
+    <ol>
+      <li>Melakukan sinkronisasi berkala dengan basis data resmi Dapodik Kemendikbudristek dan BPS Kota Medan untuk melengkapi atribut NPSN, status akreditasi, serta rasio daya tampung siswa (penguatan analisis SDG 4).</li>
+      <li>Melaksanakan audit lapangan terarah pada sekolah-sekolah yayasan terpadu untuk meningkatkan <em>Producer's Accuracy</em> dan <em>User's Accuracy</em> kelas SMP hingga melampaui 90%.</li>
+      <li>Memperluas analisis keterjangkauan spasial SDG 11 dari jarak garis lurus Haversine menjadi analisis jaringan jalan (<em>network isochrone</em>) agar mencerminkan waktu tempuh nyata siswa.</li>
+      <li>Menjadwalkan skrip pengujian otomatis (<code>scripts/build_data.py</code>) setiap kali dataset diperbarui untuk menjaga kepatuhan terhadap ambang RMSE, CE90, kelengkapan, dan zero-error topologi.</li>
+    </ol>
+
+    <div class="sign-block">
+      <div class="sign-inner">
+        <div>Medan, 2026-12-02</div>
+        <div>Disusun oleh,</div>
+        <div class="sign-space"></div>
+        <div><strong>Reza Pahlepi</strong></div>
+        <div>NIM: 241712010</div>
+        <div>D3 Teknik Informatika, Universitas Sumatera Utara</div>
+      </div>
+    </div>
+  </article>
+</body>
+</html>

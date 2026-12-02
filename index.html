@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EduMap Medan — SIG Web &amp; Audit Kualitas Data Fasilitas Pendidikan</title>
+  <meta name="description" content="Sistem Informasi Geografis Web dan Audit Kualitas Data Fasilitas Pendidikan Kota Medan oleh Reza Pahlepi (241712010), D3 Teknik Informatika Universitas Sumatera Utara." />
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Leaflet v1.9.4 CSS -->
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+    crossorigin=""
+  />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Top Navigation Header -->
+  <header class="topbar" role="banner">
+    <div class="topbar-inner">
+      <div class="brand">
+        <button id="btnMobileDrawer" class="icon-btn mobile-only" type="button" aria-label="Buka panel kontrol peta" title="Panel Kontrol">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"></polygon>
+            <line x1="9" y1="3" x2="9" y2="18"></line>
+            <line x1="15" y1="6" x2="15" y2="21"></line>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">EduMap Medan</span>
+          <span class="brand-sub">SIG Web &amp; Audit Kualitas Data Spasial</span>
+        </div>
+      </div>
+
+      <nav class="main-nav" role="tablist" aria-label="Navigasi Modul EduMap Medan">
+        <button class="nav-tab active" id="tabBtnMap" data-tab="map" role="tab" aria-selected="true" aria-controls="viewMap" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+            <circle cx="12" cy="10" r="3"></circle>
+          </svg>
+          <span>Peta Interaktif</span>
+        </button>
+        <button class="nav-tab" id="tabBtnAudit" data-tab="audit" role="tab" aria-selected="false" aria-controls="viewAudit" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 3v18h18"></path>
+            <rect x="7" y="10" width="3" height="7" rx="1"></rect>
+            <rect x="12" y="6" width="3" height="11" rx="1"></rect>
+            <rect x="17" y="13" width="3" height="4" rx="1"></rect>
+          </svg>
+          <span>Audit Kualitas Data</span>
+        </button>
+      </nav>
+
+      <div class="topbar-actions">
+        <a href="laporan.html" class="btn-outline btn-sm report-link" target="_blank" rel="noopener" title="Buka laporan pengujian siap cetak PDF">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="16" y1="13" x2="8" y2="13"></line>
+            <line x1="16" y1="17" x2="8" y2="17"></line>
+          </svg>
+          <span class="hide-xs">Laporan PDF</span>
+        </a>
+        <button id="btnThemeToggle" class="icon-btn" type="button" aria-label="Ganti tema gelap atau terang" title="Ganti Mode Gelap / Terang">
+          <svg id="iconSun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg id="iconMoon" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="main-container">
+    <!-- =================================================================== -->
+    <!-- VIEW 1: PETA INTERAKTIF (PROYEK TAHAP 1)                            -->
+    <!-- =================================================================== -->
+    <section id="viewMap" class="view-section active" role="tabpanel" aria-labelledby="tabBtnMap">
+      <div class="map-layout">
+        <!-- Mobile backdrop -->
+        <div id="drawerBackdrop" class="drawer-backdrop" aria-hidden="true"></div>
+
+        <!-- Collapsible Left Control Panel -->
+        <aside id="mapSidebar" class="sidebar" aria-label="Panel Pencarian, Filter, dan Alat Spasial">
+          <div class="sidebar-header">
+            <div>
+              <h1 class="sidebar-title">Eksplorasi Fasilitas Pendidikan</h1>
+              <p class="sidebar-subtitle">Kota Medan · 21 Kecamatan · OpenStreetMap</p>
+            </div>
+            <button id="btnCloseDrawer" class="icon-btn mobile-only" type="button" aria-label="Tutup panel kontrol">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </button>
+          </div>
+
+          <div class="sidebar-scroll">
+            <!-- Summary Counter Cards -->
+            <div class="kpi-mini-grid" aria-label="Ringkasan jumlah fasilitas pendidikan">
+              <div class="kpi-mini">
+                <span class="kpi-mini-label">Total</span>
+                <strong class="kpi-mini-val" id="countTotal">0</strong>
+              </div>
+              <div class="kpi-mini kpi-sd">
+                <span class="kpi-mini-label">SD</span>
+                <strong class="kpi-mini-val" id="countSD">0</strong>
+              </div>
+              <div class="kpi-mini kpi-smp">
+                <span class="kpi-mini-label">SMP</span>
+                <strong class="kpi-mini-val" id="countSMP">0</strong>
+              </div>
+              <div class="kpi-mini kpi-sma">
+                <span class="kpi-mini-label">SMA/SMK</span>
+                <strong class="kpi-mini-val" id="countSMA">0</strong>
+              </div>
+            </div>
+
+            <!-- Search & Filters -->
+            <div class="panel-block">
+              <label for="searchSchool" class="field-label">Pencarian Sekolah</label>
+              <div class="input-icon-wrap">
+                <svg class="input-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input id="searchSchool" type="search" class="text-input" placeholder="Cari nama, kecamatan, alamat..." autocomplete="off" />
+              </div>
+
+              <div class="filter-row">
+                <div class="filter-group">
+                  <label for="filterJenjang" class="field-label">Jenjang</label>
+                  <select id="filterJenjang" class="select-input">
+                    <option value="ALL">Semua Jenjang</option>
+                    <option value="SD">SD</option>
+                    <option value="SMP">SMP</option>
+                    <option value="SMA/SMK">SMA/SMK</option>
+                  </select>
+                </div>
+                <div class="filter-group">
+                  <label for="filterStatus" class="field-label">Status</label>
+                  <select id="filterStatus" class="select-input">
+                    <option value="ALL">Semua Status</option>
+                    <option value="Negeri">Negeri</option>
+                    <option value="Swasta">Swasta</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="filter-row single">
+                <div class="filter-group">
+                  <label for="filterKecamatan" class="field-label">Kecamatan</label>
+                  <select id="filterKecamatan" class="select-input">
+                    <option value="ALL">Semua Kecamatan (21)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="filter-actions">
+                <button id="btnResetFilter" type="button" class="btn-ghost btn-xs">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="1 4 1 10 7 10"></polyline>
+                    <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+                  </svg>
+                  Reset Filter
+                </button>
+                <button id="btnFitMedan" type="button" class="btn-ghost btn-xs">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="15 3 21 3 21 9"></polyline>
+                    <polyline points="9 21 3 21 3 15"></polyline>
+                    <line x1="21" y1="3" x2="14" y2="10"></line>
+                    <line x1="3" y1="21" x2="10" y2="14"></line>
+                  </svg>
+                  Fokus Kota Medan
+                </button>
+              </div>
+            </div>
+
+            <!-- Spatial Analysis Tools -->
+            <div class="panel-block">
+              <div class="block-header">
+                <h2 class="block-title">Alat Interaksi Spasial</h2>
+                <button id="btnClearTools" type="button" class="btn-link-xs hidden">Bersihkan</button>
+              </div>
+
+              <div class="tool-grid">
+                <button id="btnToolLocate" type="button" class="tool-btn" title="Temukan lokasi Anda dan 3 sekolah terdekat">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="3"></circle>
+                    <path d="M12 2v3"></path>
+                    <path d="M12 19v3"></path>
+                    <path d="M2 12h3"></path>
+                    <path d="M19 12h3"></path>
+                    <circle cx="12" cy="12" r="7"></circle>
+                  </svg>
+                  <span>Lokasi Saya</span>
+                </button>
+                <button id="btnToolDistance" type="button" class="tool-btn" title="Klik beberapa titik di peta untuk mengukur jarak">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"></path>
+                    <path d="m14.5 12.5 2-2"></path>
+                    <path d="m11.5 9.5 2-2"></path>
+                    <path d="m8.5 6.5 2-2"></path>
+                    <path d="m17.5 15.5 2-2"></path>
+                  </svg>
+                  <span>Ukur Jarak</span>
+                </button>
+                <button id="btnToolArea" type="button" class="tool-btn" title="Klik minimal 3 titik di peta untuk mengukur luas poligon">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3V6z"></path>
+                    <path d="M9 3v15"></path>
+                    <path d="M15 6v15"></path>
+                  </svg>
+                  <span>Ukur Luas</span>
+                </button>
+              </div>
+
+              <!-- Dynamic Tool Output Box -->
+              <div id="toolOutput" class="tool-output hidden" aria-live="polite"></div>
+            </div>
+
+            <!-- Filtered School Directory -->
+            <div class="panel-block school-list-block">
+              <div class="block-header">
+                <h2 class="block-title">Daftar Fasilitas</h2>
+                <span class="badge-count" id="listCountBadge">0 ditampilkan</span>
+              </div>
+              <ul id="schoolList" class="school-list" aria-label="Daftar sekolah sesuai filter"></ul>
+            </div>
+
+            <!-- SDG & Identity Summary -->
+            <div class="panel-block sdg-compact">
+              <h2 class="block-title">Keterkaitan SDG</h2>
+              <div class="sdg-pills">
+                <span class="sdg-pill" title="Pendidikan Berkualitas: Analisis pemerataan sebaran SD, SMP, SMA/SMK">SDG 4 · Pendidikan</span>
+                <span class="sdg-pill" title="Industri, Inovasi & Infrastruktur: WebGIS geospasial terbuka">SDG 9 · Infrastruktur</span>
+                <span class="sdg-pill" title="Kota & Permukiman Berkelanjutan: Evaluasi keterjangkauan layanan">SDG 11 · Kota Berkelanjutan</span>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Interactive Map Canvas -->
+        <div class="map-stage">
+          <div id="map" class="map-canvas" role="application" aria-label="Peta Interaktif Fasilitas Pendidikan Kota Medan"></div>
+
+          <!-- Active Tool / Error Vector Status Banner on Map -->
+          <div id="mapModeBanner" class="map-banner hidden" role="status" aria-live="polite">
+            <div class="map-banner-content">
+              <span id="mapBannerText"></span>
+              <div class="map-banner-actions">
+                <button id="btnBannerAction" type="button" class="btn-xs btn-outline hidden"></button>
+                <button id="btnCloseBanner" type="button" class="icon-btn-xs" aria-label="Tutup notifikasi peta">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Floating Legend -->
+          <div id="mapLegend" class="map-legend" aria-label="Legenda Peta">
+            <div class="legend-header">
+              <span>Legenda Peta</span>
+              <button id="btnToggleLegend" type="button" class="icon-btn-xs" aria-label="Lipat atau buka legenda">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+            </div>
+            <div id="legendBody" class="legend-body">
+              <div class="legend-item">
+                <span class="legend-dot dot-sd"></span>
+                <span>Sekolah Dasar (SD)</span>
+              </div>
+              <div class="legend-item">
+                <span class="legend-dot dot-smp"></span>
+                <span>Sekolah Menengah Pertama (SMP)</span>
+              </div>
+              <div class="legend-item">
+                <span class="legend-dot dot-sma"></span>
+                <span>SMA / SMK</span>
+              </div>
+              <div class="legend-divider"></div>
+              <div class="legend-item">
+                <span class="legend-dot dot-obs"></span>
+                <span>Titik Observasi Uji (n = 50)</span>
+              </div>
+              <div class="legend-item">
+                <span class="legend-dot dot-ref"></span>
+                <span>Referensi Ground Truth</span>
+              </div>
+              <div class="legend-item">
+                <span class="legend-line"></span>
+                <span>Vektor Pergeseran (skala 80x)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 2: DASHBOARD AUDIT KUALITAS DATA (PROYEK TAHAP 2)              -->
+    <!-- =================================================================== -->
+    <section id="viewAudit" class="view-section" role="tabpanel" aria-labelledby="tabBtnAudit" hidden>
+      <div class="audit-container">
+        <!-- Hero Verdict Header -->
+        <div class="audit-hero">
+          <div class="audit-hero-main">
+            <div class="eyebrow">Proyek Tahap 2 · Pengujian &amp; Evaluasi Kualitas Data Spasial</div>
+            <h1 class="audit-title">Dashboard Audit Kualitas Data EduMap Medan</h1>
+            <p class="audit-desc">
+              Evaluasi terukur terhadap 120 fitur fasilitas pendidikan Kota Medan meliputi akurasi posisi
+              (50 titik sampel berstrata pada sistem metrik WGS 84 / UTM Zone 47N), akurasi klasifikasi
+              tematik (matriks konfusi 3x3 pada 100 sampel uji), kelengkapan, topologi, serta 7 dimensi kualitas data spasial.
+            </p>
+            <div class="audit-hero-actions">
+              <button id="btnShowErrorsOnMap" type="button" class="btn-primary">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <line x1="22" y1="12" x2="18" y2="12"></line>
+                  <line x1="6" y1="12" x2="2" y2="12"></line>
+                  <line x1="12" y1="6" x2="12" y2="2"></line>
+                  <line x1="12" y1="22" x2="12" y2="18"></line>
+                </svg>
+                <span>Tampilkan Sebaran Error di Peta</span>
+              </button>
+              <a href="laporan.html" target="_blank" rel="noopener" class="btn-outline">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                  <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                  <rect x="6" y="14" width="12" height="8"></rect>
+                </svg>
+                <span>Buka Laporan Siap Cetak</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="verdict-card">
+            <span class="verdict-label">Skor Audit Berbobot (7 Dimensi)</span>
+            <div class="verdict-score-row">
+              <strong id="heroWeightedScore" class="verdict-score">0.00</strong>
+              <span class="verdict-max">/ 100</span>
+            </div>
+            <div id="heroVerdictBadge" class="status-badge status-pass">MEMUAT...</div>
+            <div class="verdict-meta">
+              <span>Mahasiswa: Reza Pahlepi (241712010)</span>
+              <span>Dosen: Dr. Syahriol Sitorus, M.IT</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Top KPI Strip -->
+        <div class="kpi-strip">
+          <article class="kpi-card">
+            <div class="kpi-head">
+              <span class="kpi-name">RMSE 2D (Horizontal)</span>
+              <span id="badgeRmse2d" class="status-pill status-pass">LULUS</span>
+            </div>
+            <div class="kpi-value mono" id="metricRmse2d">--</div>
+            <p class="kpi-foot">Ambang skala 1:5.000 &le; 2,50 m</p>
+          </article>
+          <article class="kpi-card">
+            <div class="kpi-head">
+              <span class="kpi-name">CE90 (90% Circular Error)</span>
+              <span id="badgeCe90" class="status-pill status-pass">LULUS</span>
+            </div>
+            <div class="kpi-value mono" id="metricCe90">--</div>
+            <p class="kpi-foot">1,5175 &times; RMSE_2D &le; 2,50 m</p>
+          </article>
+          <article class="kpi-card">
+            <div class="kpi-head">
+              <span class="kpi-name">Overall Accuracy (Po)</span>
+              <span id="badgeOa" class="status-pill status-pass">LULUS</span>
+            </div>
+            <div class="kpi-value mono" id="metricOa">--</div>
+            <p class="kpi-foot">Ambang batas lulus &ge; 85,00%</p>
+          </article>
+          <article class="kpi-card">
+            <div class="kpi-head">
+              <span class="kpi-name">Cohen's Kappa</span>
+              <span id="badgeKappa" class="status-pill status-pass">LULUS</span>
+            </div>
+            <div class="kpi-value mono" id="metricKappa">--</div>
+            <p class="kpi-foot" id="metricLandis">Kategori: --</p>
+          </article>
+          <article class="kpi-card">
+            <div class="kpi-head">
+              <span class="kpi-name">Completeness Ratio</span>
+              <span id="badgeCompleteness" class="status-pill status-pass">LULUS</span>
+            </div>
+            <div class="kpi-value mono" id="metricCompleteness">--</div>
+            <p class="kpi-foot">Ambang &ge; 95% · 0 Error Topologi</p>
+          </article>
+        </div>
+
+        <!-- Section 1: 7 Dimensi Kualitas Data + Interactive Weighted Simulator -->
+        <section class="audit-section card">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">7 Dimensi Kualitas Data Spasial &amp; Simulator Skor Berbobot</h2>
+              <p class="section-sub">Geser slider untuk mensimulasikan perubahan skor tiap dimensi terhadap nilai audit akhir dan status kelayakan operasional.</p>
+            </div>
+            <button id="btnResetDimensions" type="button" class="btn-outline btn-sm">Reset Skor Audit</button>
+          </div>
+
+          <div class="dimensions-grid">
+            <div id="dimensionsList" class="dimensions-sliders"></div>
+            <div class="dimensions-summary-box">
+              <div class="sim-chart-wrap">
+                <canvas id="chartDimensions" aria-label="Grafik Skor 7 Dimensi Kualitas Data"></canvas>
+              </div>
+              <div class="sim-result-card">
+                <div class="sim-result-row">
+                  <span>Skor Simulasi Berbobot</span>
+                  <strong id="simFinalScore" class="mono">0.00 / 100</strong>
+                </div>
+                <div class="sim-result-row">
+                  <span>Status Rekomendasi</span>
+                  <span id="simStatusBadge" class="status-pill status-pass">--</span>
+                </div>
+                <p id="simStatusNote" class="sim-note"></p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 2: Positional Accuracy (RMSE, CE90, Bias Diagnosis & Scatter Chart) -->
+        <section class="audit-section card">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">Uji Akurasi Posisi (50 Titik Sampel Berstrata · EPSG:32647)</h2>
+              <p class="section-sub">Evaluasi pergeseran koordinat observasi terhadap referensi ground truth pada proyeksi metrik WGS 84 / UTM Zone 47N.</p>
+            </div>
+            <span class="mono-chip">Toleransi 1:5.000 = 2,50 m</span>
+          </div>
+
+          <div class="pos-grid">
+            <div class="pos-metrics-col">
+              <div class="sub-metrics-grid">
+                <div class="sub-metric">
+                  <span>RMSE_x (Timur-Barat)</span>
+                  <strong class="mono" id="valRmseX">--</strong>
+                </div>
+                <div class="sub-metric">
+                  <span>RMSE_y (Utara-Selatan)</span>
+                  <strong class="mono" id="valRmseY">--</strong>
+                </div>
+                <div class="sub-metric">
+                  <span>Mean dx (Bias X)</span>
+                  <strong class="mono" id="valMeanDx">--</strong>
+                </div>
+                <div class="sub-metric">
+                  <span>Mean dy (Bias Y)</span>
+                  <strong class="mono" id="valMeanDy">--</strong>
+                </div>
+                <div class="sub-metric">
+                  <span>Rasio |mean_dx| / RMSE_x</span>
+                  <strong class="mono" id="valBiasRatioX">--</strong>
+                </div>
+                <div class="sub-metric">
+                  <span>Rasio |mean_dy| / RMSE_y</span>
+                  <strong class="mono" id="valBiasRatioY">--</strong>
+                </div>
+              </div>
+
+              <div class="diagnosis-box">
+                <div class="diagnosis-head">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                    <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                  </svg>
+                  <strong>Diagnosis Pola Error (Bias Sistematis vs Error Acak)</strong>
+                </div>
+                <p id="textBiasDiagnosis" class="diagnosis-text">--</p>
+                <div class="diagnosis-meta mono">
+                  <span>Min Error 2D: <strong id="valMinErr">--</strong></span>
+                  <span>Maks Error 2D: <strong id="valMaxErr">--</strong></span>
+                  <span>|Mean Vec|/RMSE_2D: <strong id="valBiasRatio2d">--</strong></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="pos-chart-col">
+              <div class="chart-card-inner">
+                <h3 class="chart-title">Distribusi Residual Error (dx vs dy dalam Meter)</h3>
+                <div class="scatter-wrap">
+                  <canvas id="chartResidual" aria-label="Grafik Scatter Residual Error dx vs dy"></canvas>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive 50-Point Coordinate Table -->
+          <div class="table-toolbar">
+            <h3 class="subsection-title">Tabel 50 Titik Uji Koordinat (UTM Zone 47N)</h3>
+            <div class="table-controls">
+              <input id="searchTestPoints" type="search" class="text-input input-sm" placeholder="Filter nama sekolah / kecamatan..." />
+              <select id="filterTestJenjang" class="select-input input-sm">
+                <option value="ALL">Semua Jenjang</option>
+                <option value="SD">SD</option>
+                <option value="SMP">SMP</option>
+                <option value="SMA/SMK">SMA/SMK</option>
+              </select>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table" id="tableTestPoints">
+              <thead>
+                <tr>
+                  <th>No</th>
+                  <th>ID</th>
+                  <th>Nama Sekolah</th>
+                  <th>Jenjang</th>
+                  <th>X Obs (m)</th>
+                  <th>Y Obs (m)</th>
+                  <th>X Ref (m)</th>
+                  <th>Y Ref (m)</th>
+                  <th>dx (m)</th>
+                  <th>dy (m)</th>
+                  <th>Error 2D (m)</th>
+                  <th>Peta</th>
+                </tr>
+              </thead>
+              <tbody id="tbodyTestPoints"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Section 3: Interactive 3x3 Confusion Matrix & Landis-Koch -->
+        <section class="audit-section card">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">Uji Akurasi Klasifikasi (Matriks Konfusi 3x3 Interaktif)</h2>
+              <p class="section-sub">Angka sel matriks dapat diubah secara langsung untuk mensimulasikan perubahan Overall Accuracy (Po), Expected Agreement (Pe), Cohen's Kappa, Producer's Accuracy, dan User's Accuracy.</p>
+            </div>
+            <button id="btnResetMatrix" type="button" class="btn-outline btn-sm">Reset Matriks Audit</button>
+          </div>
+
+          <div class="matrix-layout">
+            <div class="matrix-box">
+              <div class="table-wrap">
+                <table class="matrix-table" aria-label="Matriks Konfusi 3x3">
+                  <thead>
+                    <tr>
+                      <th rowspan="2" class="corner-cell">Prediksi (Peta) \ Referensi</th>
+                      <th colspan="3">Data Referensi Lapangan</th>
+                      <th rowspan="2">Total Baris</th>
+                      <th rowspan="2">User's Acc (UA)</th>
+                    </tr>
+                    <tr>
+                      <th>SD</th>
+                      <th>SMP</th>
+                      <th>SMA/SMK</th>
+                    </tr>
+                  </thead>
+                  <tbody id="confusionMatrixBody"></tbody>
+                  <tfoot id="confusionMatrixFoot"></tfoot>
+                </table>
+              </div>
+            </div>
+
+            <div class="kappa-panel">
+              <div class="kappa-metrics">
+                <div class="kappa-stat">
+                  <span>Total Sampel (N)</span>
+                  <strong class="mono" id="cmTotalN">100</strong>
+                </div>
+                <div class="kappa-stat">
+                  <span>Observed Agreement (Po / OA)</span>
+                  <strong class="mono" id="cmPo">89.00%</strong>
+                </div>
+                <div class="kappa-stat">
+                  <span>Expected Agreement (Pe)</span>
+                  <strong class="mono" id="cmPe">0.3343</strong>
+                </div>
+                <div class="kappa-stat highlight">
+                  <span>Cohen's Kappa (&kappa;)</span>
+                  <strong class="mono" id="cmKappa">0.8348</strong>
+                </div>
+              </div>
+
+              <div class="landis-box">
+                <div class="landis-header">
+                  <span>Skala Interpretasi Landis &amp; Koch (1977)</span>
+                  <strong id="cmLandisLabel">Almost Perfect</strong>
+                </div>
+                <div class="landis-scale" id="landisScale">
+                  <div class="landis-seg" data-band="Poor"><span>&lt; 0.00</span><small>Poor</small></div>
+                  <div class="landis-seg" data-band="Slight"><span>0.00-0.20</span><small>Slight</small></div>
+                  <div class="landis-seg" data-band="Fair"><span>0.21-0.40</span><small>Fair</small></div>
+                  <div class="landis-seg" data-band="Moderate"><span>0.41-0.60</span><small>Moderate</small></div>
+                  <div class="landis-seg" data-band="Substantial"><span>0.61-0.80</span><small>Substantial</small></div>
+                  <div class="landis-seg" data-band="Almost Perfect"><span>0.81-1.00</span><small>Almost Perfect</small></div>
+                </div>
+                <div class="cm-pass-row">
+                  <span id="cmPassOa" class="status-pill status-pass">OA &ge; 85% LULUS</span>
+                  <span id="cmPassKappa" class="status-pill status-pass">Kappa &ge; 0.80 LULUS</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 4: Completeness, Topology & SDG Alignment -->
+        <section class="audit-section two-col-grid">
+          <div class="card">
+            <h2 class="section-title">Kelengkapan &amp; Validasi Topologi</h2>
+            <p class="section-sub">Hasil pemeriksaan integritas geometri, duplikasi, dan kelengkapan atribut terhadap 120 fitur dataset.</p>
+            <div class="topo-list" id="topoList"></div>
+          </div>
+
+          <div class="card">
+            <h2 class="section-title">Keterkaitan Tujuan Pembangunan Berkelanjutan (SDG)</h2>
+            <p class="section-sub">Kontribusi langsung EduMap Medan terhadap agenda pembangunan berkelanjutan di Kota Medan.</p>
+            <div class="sdg-cards" id="sdgCards"></div>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <!-- Compact Academic Footer -->
+  <footer class="app-footer" role="contentinfo">
+    <div class="footer-inner">
+      <span><strong>EduMap Medan</strong> · Reza Pahlepi (241712010) · D3 Teknik Informatika, Universitas Sumatera Utara</span>
+      <span>Pengembangan SIG Web · Dosen Pengampu: Dr. Syahriol Sitorus, M.IT</span>
+    </div>
+  </footer>
+
+  <!-- Leaflet v1.9.4 JS & Chart.js v4.4.3 CDN -->
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+    crossorigin=""
+  ></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
